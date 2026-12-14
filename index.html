@@ -412,7 +412,7 @@
           <thead><tr><th>구분</th><th>학습된 지식 (Learned knowledge)</th><th>모델링된 지식 (Modeled knowledge)</th></tr></thead>
           <tbody>
             <tr><td>만드는 주체</td><td>Genie가 자동으로 추출·유지</td><td>사람이 정의·관리·인증</td></tr>
-            <tr><td>원천</td><td>메트릭 뷰, 대시보드, SQL 쿼리(dbt 같은 외부 도구가 실행한 쿼리 포함), Genie Agents, 외부 지식 소스(Power BI, Beta)</td><td>UC semantics: 메트릭 뷰, 도메인(Domains), Pages, 인증·폐기. 큐레이션한 Genie Agents도 권위 있는 원천으로 취급</td></tr>
+            <tr><td>원천</td><td>메트릭 뷰, 대시보드, SQL 쿼리(dbt 같은 외부 도구가 실행한 쿼리 포함), Genie Agents, 외부 지식 소스(Power BI)</td><td>UC semantics: 메트릭 뷰, 도메인(Domains), Pages, 인증·폐기. 큐레이션한 Genie Agents도 권위 있는 원천으로 취급</td></tr>
             <tr><td>저장 형태</td><td><b>스니펫(snippet)</b>: 지표 정의, 권위 있는 원천, 비즈니스 규칙</td><td>UC 객체와 태그, Pages 문서</td></tr>
             <tr><td>권위</td><td>출처·사용 빈도·최신성으로 <b>권위 점수</b>를 매김</td><td>학습된 지식보다 <b>우선</b></td></tr>
             <tr><td>수정 방법</td><td>직접 편집 불가 → 원천 자산을 고치거나 모델링된 지식으로 정의</td><td>UC·Discover에서 직접 수정</td></tr>
@@ -472,7 +472,7 @@
           <text class="sm" x="36" y="202">(모델링된 지식의 원천)</text>
 
           <rect class="w" x="20" y="232" width="220" height="104" rx="10"/>
-          <text class="lbl" x="36" y="258">외부 지식 소스 <tspan class="sm">Beta</tspan></text>
+          <text class="lbl" x="36" y="258">외부 지식 소스</text>
           <text class="txt" x="36" y="284">· Power BI 시맨틱 모델</text>
           <text class="sm" x="36" y="306">측정값·계산 열·관계</text>
           <text class="sm" x="36" y="324">→ 계정 전체 공개 스니펫</text>
@@ -617,8 +617,8 @@
 
         <div class="step">
           <h4>외부 지식으로 확장<span class="who">계정 관리자</span></h4>
-          <label class="chk"><input type="checkbox" data-k="s7a"><span><b>Genie Search</b>: 계정 콘솔 → Genie Ontology → Connect source에서 Google Drive·Jira Cloud·Confluence Cloud 연결. 계정의 모든 소스는 같은 데이터 보관 Geo를 써야 함</span></label>
-          <label class="chk"><input type="checkbox" data-k="s7b"><span><b>외부 지식 소스(Beta)</b>: Power BI 측정값·관계를 가져옴. 이 스니펫은 <b>계정 전체 사용자에게 보이므로</b> 대상 모델을 먼저 검토</span></label>
+          <label class="chk"><input type="checkbox" data-k="s7a"><span><b>Genie Search</b>: 계정 콘솔에서 Genie → Connect source를 눌러 Google Drive·Jira Cloud·Confluence Cloud 연결. 계정의 모든 소스는 같은 데이터 보관 Geo를 써야 함. 기본은 모든 계정 사용자가 쓸 수 있고, 계정 관리자가 Access control에서 특정 사용자·그룹으로 제한할 수 있음(2026-12-09)</span></label>
+          <label class="chk"><input type="checkbox" data-k="s7b"><span><b>외부 지식 소스</b>: Power BI 측정값·관계를 가져옴. 온톨로지와 리니지는 연결마다 켜고 끔. 이 스니펫은 <b>계정 전체 사용자에게 보이므로</b> 대상 모델을 먼저 검토</span></label>
           <label class="chk"><input type="checkbox" data-k="s7c"><span><b>Workday</b>를 사람 정보 소스로 연결해 Genie One 조직도 사용</span></label>
           <div class="ref">참고: <a href="https://docs.databricks.com/aws/en/genie/genie-ontology/search-index">Genie Search index</a> · <a href="https://docs.databricks.com/aws/en/genie/genie-ontology/external-knowledge-sources/">External knowledge sources</a> · <a href="https://docs.databricks.com/aws/en/genie/genie-ontology/connect-people-source">Workday</a></div>
         </div>
@@ -627,7 +627,7 @@
           <h4>외부 에이전트에 연결<span class="who">플랫폼 관리자</span></h4>
           <label class="chk"><input type="checkbox" data-k="s8a"><span>사용자·서비스 주체에 <code>system.ai.genie_one_mcp</code> <code>EXECUTE</code> 권한 부여 → 예시 ③</span></label>
           <label class="chk"><input type="checkbox" data-k="s8b"><span>Claude·ChatGPT·Cursor는 "Databricks Genie" 커넥터/플러그인으로, 그 밖의 MCP 클라이언트는 서버 URL로 연결</span></label>
-          <label class="chk"><input type="checkbox" data-k="s8c"><span>예전 Beta 엔드포인트(<code>/api/2.0/mcp/genie</code>)를 쓰고 있다면 <b>2026-11-30 종료 전에</b> GA 서버로 이전</span></label>
+          <label class="chk"><input type="checkbox" data-k="s8c"><span>예전 Beta 엔드포인트(<code>/api/2.0/mcp/genie</code>)는 <b>2026-11-30에 종료</b>되어 요청이 실패함. 아직 이 주소를 쓰는 클라이언트는 서버 주소를 GA 서버(<code>system.ai.genie_one_mcp</code>)로 바꾸고, OAuth를 쓰면 <code>genie</code> 대신 <code>ai-gateway</code> 범위를 요청</span></label>
           <div class="ref">참고: <a href="https://docs.databricks.com/aws/en/agents/mcp-tools/genie-mcp">Genie One MCP server</a></div>
         </div>
 
@@ -833,14 +833,14 @@ asyncio.run(main())</pre></div>
           <thead><tr><th>기능</th><th>상태</th><th>날짜</th><th>메모</th></tr></thead>
           <tbody>
             <tr><td>Genie Ontology</td><td><span class="pill ga">GA</span></td><td>2026-11-09</td><td>2026-08-06부터 기본 ON. 스니펫 생성은 현재 과금 없음(변경 가능)</td></tr>
-            <tr><td>Genie Search</td><td><span class="pill ga">GA</span></td><td>2026-11-09</td><td>Google Drive·Jira·Confluence·Workday, SharePoint는 Beta. 현재 과금 없음(변경 가능)</td></tr>
+            <tr><td>Genie Search</td><td><span class="pill ga">GA</span></td><td>2026-11-09</td><td>Google Drive·Jira·Confluence·Workday, SharePoint는 Beta. 현재 과금 없음(변경 가능). 2026-12-09부터 계정 관리자가 사용자·그룹으로 사용 범위 제한 가능</td></tr>
             <tr><td>Pages</td><td><span class="pill ga">GA</span></td><td>2026-11-11</td><td><code>MANAGE PAGES</code> 권한, REST API</td></tr>
             <tr><td>Discover · Domains</td><td><span class="pill ga">GA</span></td><td>2026-10-08</td><td>Domains REST API는 Beta 표기</td></tr>
             <tr><td>메트릭 뷰 파라미터</td><td><span class="pill ga">GA</span></td><td>2026-11-13</td><td>윈도 측정값 GA(2026-10-06)</td></tr>
             <tr><td>메트릭 뷰 간 관계</td><td><span class="pill beta">Beta</span></td><td>2026-10-30</td><td>여러 팩트에 걸친 측정값</td></tr>
-            <tr><td>외부 지식 소스</td><td><span class="pill beta">Beta</span></td><td>2026-11-05</td><td>Power BI만. 계정 콘솔 Previews에서 켬</td></tr>
+            <tr><td>외부 지식 소스</td><td><span class="pill ga">GA</span></td><td>2026-12-03</td><td>Power BI만. Power BI 연결의 리니지 지원. 온톨로지·리니지는 Previews가 아니라 연결마다 켜고 끔. Beta는 2026-11-05</td></tr>
             <tr><td>Genie One MCP 서버</td><td><span class="pill ga">GA</span></td><td>—</td><td><code>system.ai.genie_one_mcp</code>. 기본 OAuth 앱으로 Claude·ChatGPT·Cursor 등 연결(2026-10-27)</td></tr>
-            <tr><td>구 Genie MCP 엔드포인트</td><td><span class="pill eol">종료 예정</span></td><td>2026-11-30</td><td><code>/api/2.0/mcp/genie</code> → GA 서버로 이전</td></tr>
+            <tr><td>구 Genie MCP 엔드포인트</td><td><span class="pill eol">종료</span></td><td>2026-11-30</td><td><code>/api/2.0/mcp/genie</code>. 이후 요청은 실패하므로 GA 서버를 사용</td></tr>
             <tr><td>Microsoft 365 Copilot용 Genie 플러그인</td><td><span class="pill pp">Public Preview</span></td><td>2026-11-11</td><td>Azure Databricks</td></tr>
           </tbody>
         </table>
@@ -854,7 +854,7 @@ asyncio.run(main())</pre></div>
           <thead><tr><th>기능</th><th>블로그의 표현</th><th>예고된 내용</th></tr></thead>
           <tbody>
             <tr><td>Ontology Manager</td><td>"coming soon in Beta"</td><td>온톨로지를 살펴보고 큐레이션하는 첫 시각 화면. 데이터 스튜어드는 온톨로지 상태를 점검하고, 공백이 큰 곳을 찾고, 최상위 도메인 구조와 외부 지식 소스를 설정. 도메인 전문가는 자기 영역의 지식을 정리. 정의가 없는데 자주 묻는 개념을 찾아 주고, 검토 대기열에서 학습된 지식을 Page로 승격. 엔터티와 관계를 탐색하는 그래프 보기와 도메인별 계층 보기 제공 (<a href="https://www.databricks.com/resources/demos/videos/genie-ontology">데모 영상</a>)</td></tr>
-            <tr><td>외부 지식 소스 확대</td><td>"coming soon"</td><td>Power BI에 이어 Tableau와 Sigma의 시맨틱 모델에서도 스니펫 생성. 리니지 지원은 그다음 순서("will follow")</td></tr>
+            <tr><td>외부 지식 소스 확대</td><td>"coming soon"</td><td>Power BI에 이어 Tableau와 Sigma의 시맨틱 모델에서도 스니펫 생성. 블로그가 그다음 순서로 예고한 리니지("will follow")는 Power BI 연결에서 먼저 지원됨(2026-12-03)</td></tr>
             <tr><td>Genie Search 커넥터</td><td>"many more connectors coming soon"</td><td>지금의 Google Drive·Jira·Confluence·Workday·SharePoint(Beta) 외에 연결할 수 있는 소스 추가</td></tr>
           </tbody>
         </table>
@@ -869,7 +869,7 @@ asyncio.run(main())</pre></div>
         <div class="grp"><h4>Genie Ontology</h4><ul>
           <li>Genie Ontology <span class="cl">(<a href="https://docs.databricks.com/aws/en/genie/genie-ontology/">AWS</a> · <a href="https://learn.microsoft.com/en-us/azure/databricks/genie/genie-ontology/">Azure</a>)</span></li>
           <li>Genie Search index <span class="cl">(<a href="https://docs.databricks.com/aws/en/genie/genie-ontology/search-index">AWS</a> · <a href="https://learn.microsoft.com/en-us/azure/databricks/genie/genie-ontology/search-index">Azure</a>)</span></li>
-          <li>External knowledge sources <span class="pill beta">Beta</span> <span class="cl">(<a href="https://docs.databricks.com/aws/en/genie/genie-ontology/external-knowledge-sources/">AWS</a> · <a href="https://learn.microsoft.com/en-us/azure/databricks/genie/genie-ontology/external-knowledge-sources/">Azure</a>)</span></li>
+          <li>External knowledge sources <span class="cl">(<a href="https://docs.databricks.com/aws/en/genie/genie-ontology/external-knowledge-sources/">AWS</a> · <a href="https://learn.microsoft.com/en-us/azure/databricks/genie/genie-ontology/external-knowledge-sources/">Azure</a>)</span></li>
           <li>Connect Workday people source <span class="cl">(<a href="https://docs.databricks.com/aws/en/genie/genie-ontology/connect-people-source">AWS</a> · <a href="https://learn.microsoft.com/en-us/azure/databricks/genie/genie-ontology/connect-people-source">Azure</a>)</span></li>
           <li>블로그: Introducing Genie One, Genie Agents, and Genie Ontology <span class="cl">(<a href="https://www.databricks.com/blog/introducing-genie-one-genie-ontology-and-genie-agents">databricks.com</a>)</span></li>
           <li>블로그: Announcing GA of Genie Ontology <span class="cl">(<a href="https://www.databricks.com/blog/announcing-ga-genie-ontology">databricks.com</a>)</span></li>
