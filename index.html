@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Databricks Genie Ontology</title>
 <meta name="description" content="Databricks Genie Ontology의 개념, 동작 방식, 단계별 구현 체크리스트와 30분 실습을 공식 문서 기준으로 정리한 한국어 안내 페이지">
+<link rel="icon" type="image/svg+xml" href="assets/genie-ontology-icon.svg">
 <link rel="icon" type="image/png" href="https://www.databricks.com/en-website-assets/favicon-32x32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -206,17 +207,17 @@
       <li class="sub"><a href="#upcoming">준비 중인 기능</a></li>
       <li><a href="#refs">08 참고 문서·용어</a></li>
     </ol>
-    <div class="toc-foot">기준일 2026-11-20<br>공식 문서 기준 한글 정리</div>
+    <div class="toc-foot">기준일 2026-12-14<br>공식 문서 기준 한글 정리</div>
   </nav>
 
   <main>
     <header class="hero">
       <img class="mobile-brand" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTMyIiBoZWlnaHQ9IjIyIiB2aWV3Qm94PSIwIDAgMTMyIDIyIiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxwYXRoIGQ9Im0xOC4zMTggOS4yNzUtOC42MzEgNC44NTlMLjQ0NSA4Ljk0MiAwIDkuMTgydjMuNzdsOS42ODcgNS40MzEgOC42My00Ljg0djEuOTk1bC04LjYzIDQuODYtOS4yNDItNS4xOTItLjQ0NS4yNHYuNjQ2bDkuNjg3IDUuNDMyIDkuNjY4LTUuNDMydi0zLjc2OWwtLjQ0NS0uMjQtOS4yMjMgNS4xNzMtOC42NS00Ljg0VjEwLjQybDguNjUgNC44NCA5LjY2OC01LjQzVjYuMTE0bC0uNDgyLS4yNzctOS4xODYgNS4xNTVMMS40ODIgNi40MWw4LjIwNS00LjYgNi43NDEgMy43ODcuNTkzLS4zMzJ2LS40NjJMOS42ODcuNjg0IDAgNi4xMTV2LjU5Mmw5LjY4NyA1LjQzMiA4LjYzLTQuODZ6IiBmaWxsPSIjRUUzRDJDIi8+PHBhdGggZD0iTTM3LjQ0OSAxOC40NDNWMS44NTJoLTIuNTU2djYuMjA3YzAgLjA5My0uMDU2LjE2Ny0uMTQ4LjIwNGEuMjMuMjMgMCAwIDEtLjI0LS4wNTZjLS44NzEtMS4wMTYtMi4yMjMtMS41ODktMy43MDUtMS41ODktMy4xNjcgMC01LjY1IDIuNjYtNS42NSA2LjA2IDAgMS42NjMuNTc1IDMuMTk3IDEuNjMgNC4zMjRhNS40NCA1LjQ0IDAgMCAwIDQuMDIgMS43MzZjMS40NjMgMCAyLjgxNS0uNjEgMy43MDQtMS42NjIuMDU2LS4wNzQuMTY3LS4wOTMuMjQtLjA3NC4wOTMuMDM3LjE1LjExLjE1LjIwM3YxLjIzOHptLTYuMDkzLTIuMDE0Yy0yLjAzOCAwLTMuNjMtMS42NDQtMy42My0zLjc1IDAtMi4xMDcgMS41OTItMy43NTEgMy42My0zLjc1MXMzLjYzIDEuNjQ0IDMuNjMgMy43NS0xLjU5MyAzLjc1LTMuNjMgMy43NW0xOS43NjIgMi4wMTZWNi44OTZoLTIuNTM3VjguMDZjMCAuMDkzLS4wNTYuMTY2LS4xNDkuMjAzYS4yLjIgMCAwIDEtLjI0LS4wNzNjLS44NTItMS4wMTctMi4xODYtMS41OS0zLjcwNS0xLjU5LTMuMTY3IDAtNS42NDkgMi42NjEtNS42NDkgNi4wNiAwIDMuNCAyLjQ4MiA2LjA2IDUuNjUgNi4wNiAxLjQ2MyAwIDIuODE1LS42MSAzLjcwNC0xLjY4LjA1NS0uMDc1LjE2Ni0uMDkzLjI0LS4wNzUuMDkzLjAzNy4xNDkuMTExLjE0OS4yMDR2MS4yNTZoMi41Mzd6bS02LjA1Ni0yLjAxNGMtMi4wMzggMC0zLjYzLTEuNjQ1LTMuNjMtMy43NSAwLTIuMTA3IDEuNTkyLTMuNzUxIDMuNjMtMy43NTFzMy42MyAxLjY0NCAzLjYzIDMuNzUtMS41OTMgMy43NS0zLjYzIDMuNzVtMjcuNzgxIDIuMDE1VjYuODk2aC0yLjUzOFY4LjA2YzAgLjA5My0uMDU1LjE2Ni0uMTQ4LjIwM3MtLjE4NSAwLS4yNC0uMDczYy0uODUzLTEuMDE3LTIuMTg2LTEuNTktMy43MDUtMS41OS0zLjE4NiAwLTUuNjQ5IDIuNjYxLTUuNjQ5IDYuMDggMCAzLjQxNyAyLjQ4MiA2LjA2IDUuNjQ5IDYuMDYgMS40NjMgMCAyLjgxNS0uNjEgMy43MDQtMS42ODIuMDU2LS4wNzQuMTY3LS4wOTMuMjQxLS4wNzQuMDkzLjAzNy4xNDguMTEuMTQ4LjIwM3YxLjI1NnptLTYuMDU3LTIuMDE0Yy0yLjAzNyAwLTMuNjMtMS42NDUtMy42My0zLjc1IDAtMi4xMDcgMS41OTMtMy43NTEgMy42My0zLjc1MXMzLjYzIDEuNjQ0IDMuNjMgMy43NS0xLjU5MyAzLjc1LTMuNjMgMy43NW0xMC43MDYuNjQ3Yy4wMTkgMCAuMDU2LS4wMTkuMDc0LS4wMTkuMDU2IDAgLjEzLjAzNy4xNjcuMDc0Ljg3IDEuMDE2IDIuMjIyIDEuNTg5IDMuNzA0IDEuNTg5IDMuMTY3IDAgNS42NS0yLjY2IDUuNjUtNi4wNiAwLTEuNjYzLS41NzUtMy4xOTYtMS42My00LjMyM2E1LjQ0IDUuNDQgMCAwIDAtNC4wMi0xLjczN2MtMS40NjMgMC0yLjgxNS42MS0zLjcwNCAxLjY2My0uMDU2LjA3NC0uMTQ4LjA5Mi0uMjQuMDc0LS4wOTMtLjAzNy0uMTQ5LS4xMTEtLjE0OS0uMjA0VjEuODUyaC0yLjU1NnYxNi41OWgyLjU1NlYxNy4yOGMwLS4wOTMuMDU2LS4xNjYuMTQ4LS4yMDNtLS4yNi00LjM5OGMwLTIuMTA2IDEuNTk0LTMuNzUgMy42MzEtMy43NXMzLjYzIDEuNjQ0IDMuNjMgMy43NS0xLjU5MyAzLjc1LTMuNjMgMy43NS0zLjYzLTEuNjYyLTMuNjMtMy43NW0xNy4yNDQtMy40MTZjLjI0IDAgLjQ2My4wMTkuNjEuMDU2VjYuNjk1YTIuNCAyLjQgMCAwIDAtLjQyNS0uMDM3Yy0xLjMzNCAwLTIuNTU2LjY4NC0zLjIwNCAxLjc3NC0uMDU2LjA5Mi0uMTQ5LjEzLS4yNDEuMDkyYS4yMi4yMiAwIDAgMS0uMTY3LS4yMDNWNi44OThoLTIuNTM3djExLjU2NmgyLjU1NnYtNS4xYzAtMi41MyAxLjI5Ni00LjEgMy40MDgtNC4xbTQuODE1LTIuMzY3aC0yLjU5M3YxMS41NjZoMi41OTN6TTk3Ljk1OCAxLjg3YTEuNTcxIDEuNTcxIDAgMSAwIDAgMy4xNDEgMS41NzEgMS41NzEgMCAxIDAgMC0zLjE0bTguOTI4IDQuNzI5Yy0zLjU1NiAwLTYuMTMxIDIuNTUtNi4xMzEgNi4wOCAwIDEuNzE3LjYxMiAzLjI1IDEuNzA0IDQuMzYgMS4xMTIgMS4xMDggMi42NjcgMS43MTggNC40MDggMS43MTggMS40NDUgMCAyLjU1Ni0uMjc3IDQuNjY4LTEuODNsLTEuNDYzLTEuNTMzYy0xLjAzOC42ODQtMi4wMDEgMS4wMTYtMi45NDUgMS4wMTYtMi4xNDkgMC0zLjc2LTEuNjA3LTMuNzYtMy43MzJzMS42MTEtMy43MzIgMy43Ni0zLjczMmMxLjAxOCAwIDEuOTYzLjMzMyAyLjkwOCAxLjAxNmwxLjYyOS0xLjUzM2MtMS45MDctMS42MjYtMy42My0xLjgzLTQuNzc4LTEuODNtOS4xNDkgNi43NjJhLjIuMiAwIDAgMSAuMTQ5LS4wNTVoLjAxOGMuMDU2IDAgLjExMS4wMzcuMTY3LjA3M2w0LjA5MyA1LjA2M2gzLjE0OWwtNS4yOTctNi4zOTNjLS4wNzUtLjA5Mi0uMDc1LS4yMjIuMDE4LS4yOTVsNC44NzEtNC44NmgtMy4xM2wtNC4yMDQgNC4yMTNjLS4wNTYuMDU1LS4xNDguMDc0LS4yNDEuMDU1YS4yMy4yMyAwIDAgMS0uMTMtLjIwM1YxLjg3aC0yLjU3NHYxNi41OTFoMi41NTZ2LTQuNTA4YzAtLjA1NS4wMTgtLjEzLjA3NC0uMTY2eiIgZmlsbD0iIzAwMCIvPjxwYXRoIGQ9Ik0xMjcuNzc2IDE4LjczOWMyLjA5MyAwIDQuMjIzLTEuMjc1IDQuMjIzLTMuNjk1IDAtMS41ODktMS0yLjY4LTMuMDM3LTMuMzQ0bC0xLjM5LS40NjJjLS45NDQtLjMxNC0xLjM4OS0uNzU4LTEuMzg5LTEuMzY3IDAtLjcwMi42My0xLjE4MyAxLjUxOS0xLjE4My44NTIgMCAxLjYxMS41NTUgMi4wOTMgMS41MTVsMi4wNTYtMS4xMDhjLS43NTktMS41NTItMi4zMzQtMi41MTMtNC4xNDktMi41MTMtMi4yOTcgMC0zLjk2MyAxLjQ3OC0zLjk2MyAzLjQ5MiAwIDEuNjA3Ljk2MyAyLjY3OSAyLjk0NCAzLjMwN2wxLjQyNy40NjJjMSAuMzE0IDEuNDI2LjcyIDEuNDI2IDEuMzY3IDAgLjk4LS45MDggMS4zMy0xLjY4NiAxLjMzLTEuMDM3IDAtMS45NjMtLjY2NS0yLjQwNy0xLjc1NWwtMi4wOTMgMS4xMDljLjY4NSAxLjc1NSAyLjM3IDIuODQ1IDQuNDI2IDIuODQ1bS02OS41NDYtLjExMWMuODE1IDAgMS41MzgtLjA3NCAxLjk0NS0uMTN2LTIuMjE2YTE0IDE0IDAgMCAxLTEuMjc4LjA3M2MtMS4wMzcgMC0xLjgzMy0uMTg0LTEuODMzLTIuNDJWOS4xODdjMC0uMTMuMDkyLS4yMjIuMjIyLS4yMjJoMi41VjYuODc3aC0yLjVhLjIxNC4yMTQgMCAwIDEtLjIyMi0uMjIxVjMuMzNoLTIuNTU2djMuMzQ0YzAgLjEzLS4wOTMuMjIyLS4yMjMuMjIyaC0xLjc3OHYyLjA4OGgxLjc3OGMuMTMgMCAuMjIzLjA5Mi4yMjMuMjIxdjUuMzc3YzAgNC4wNDYgMi43MDQgNC4wNDYgMy43MjIgNC4wNDYiIGZpbGw9IiMwMDAiLz48L3N2Zz4=" alt="Databricks">
-      <span class="eyebrow"><img src="https://www.databricks.com/sites/default/files/2026-03/icon-genie.svg" alt="">Genie · Unity Catalog semantics</span>
+      <span class="eyebrow"><img src="assets/genie-ontology-icon.svg" alt="">Genie · Unity Catalog semantics</span>
       <h1>Databricks <span class="accent">Genie Ontology</span></h1>
       <p class="lead">AI 에이전트가 테이블 이름이 아니라 <b>회사의 비즈니스 언어</b>로 답하게 만드는 컨텍스트 레이어. 무엇이고 어떻게 동작하는지, 그리고 무엇부터 준비하면 되는지 정리했습니다.</p>
       <div class="meta">
-        <span>기준일 2026-11-20 (2026-11-25 보완)</span>
+        <span>기준일 2026-12-14 (2026-11-20 초판)</span>
         <span>AWS · Azure 공식 문서와 릴리스 노트 기준</span>
         <span>대상: 데이터 스튜어드 · 분석/AI 플랫폼 담당자</span>
       </div>
@@ -389,7 +390,8 @@
       </div>
       <ul class="spark">
         <li><b>Genie가 회사 용어와 지표로 정확히 답하게 하는 것</b>이 목적이면 Genie Ontology로 충분합니다. <a href="#build">05 구현 체크리스트</a>부터 진행하세요.</li>
-        <li><b>엔터티 사이의 관계를 그래프로 탐색·추론</b>해야 하거나 FIBO·HL7 FHIR 같은 <b>산업 표준 온톨로지</b>에 맞춰야 하면 OntoBricks 같은 형식 온톨로지 도구가 맞습니다.</li>
+        <li><b>업종의 정의와 지표</b>가 필요하면 먼저 <a href="https://docs.databricks.com/aws/en/genie-one/genie-for-industries">Genie for Industries</a>를 확인하세요. 업종 온톨로지를 Databricks 제공 스킬로 담은 컨텍스트 엔진이고(2026-12-10 GA), 2026-12-14 기준 문서에는 금융 서비스(은행·보험·자본시장) 컨텍스트 엔진이 있습니다. SNOMED CT 같은 계층형 의료 용어 체계는 UC 테이블로 올려 Genie Agent가 SQL로 계층을 조인하게 하는 방법이 <a href="https://www.databricks.com/blog/power-genie-agents-snomed-ct-and-other-industry-ontologies">공식 블로그</a>에 있습니다.</li>
+        <li>그 범위를 넘어 <b>엔터티 사이의 관계를 그래프로 탐색·추론</b>해야 하거나 FIBO·HL7 FHIR 같은 <b>OWL 기반 산업 표준 온톨로지</b>에 맞춰야 하면 OntoBricks 같은 형식 온톨로지 도구를 검토합니다.</li>
         <li><b>함께 쓸 때</b>: OntoBricks 문서에는 MCP 앱을 Unity Catalog HTTP 연결로 등록해 Genie One 대화에 도구로 붙이는 <a href="https://github.com/databrickslabs/ontobricks/blob/master/docs/mcp.md#register-the-mcp-in-unity-catalog-and-genie-one">절차</a>가 있습니다. 이렇게 붙이면 Genie가 대화 중에 OntoBricks 도구를 호출합니다. 다만 공식 문서가 꼽는 학습된 지식의 원천(메트릭 뷰·대시보드·쿼리·Genie Agents·외부 지식 소스)에 OntoBricks 그래프는 없습니다. 지표 정의의 정본은 메트릭 뷰와 Pages에 두기를 권합니다. OntoBricks는 메트릭 뷰를 데이터 자산으로 가져와 클래스에 연결할 수 있습니다.</li>
       </ul>
       <div class="callout warn"><span class="h">직접 구축하기 전에 확인할 것</span>
@@ -411,7 +413,7 @@
           <thead><tr><th>구분</th><th>학습된 지식 (Learned knowledge)</th><th>모델링된 지식 (Modeled knowledge)</th></tr></thead>
           <tbody>
             <tr><td>만드는 주체</td><td>Genie가 자동으로 추출·유지</td><td>사람이 정의·관리·인증</td></tr>
-            <tr><td>원천</td><td>메트릭 뷰, 대시보드, SQL 쿼리(dbt 같은 외부 도구가 실행한 쿼리 포함), Genie Agents, 외부 지식 소스(Power BI, Beta)</td><td>UC semantics: 메트릭 뷰, 도메인(Domains), Pages, 인증·폐기. 큐레이션한 Genie Agents도 권위 있는 원천으로 취급</td></tr>
+            <tr><td>원천</td><td>메트릭 뷰, 대시보드, SQL 쿼리(dbt 같은 외부 도구가 실행한 쿼리 포함), Genie Agents, 외부 지식 소스(Power BI)</td><td>UC semantics: 메트릭 뷰, 도메인(Domains), Pages, 인증·폐기. 큐레이션한 Genie Agents도 권위 있는 원천으로 취급</td></tr>
             <tr><td>저장 형태</td><td><b>스니펫(snippet)</b>: 지표 정의, 권위 있는 원천, 비즈니스 규칙</td><td>UC 객체와 태그, Pages 문서</td></tr>
             <tr><td>권위</td><td>출처·사용 빈도·최신성으로 <b>권위 점수</b>를 매김</td><td>학습된 지식보다 <b>우선</b></td></tr>
             <tr><td>수정 방법</td><td>직접 편집 불가 → 원천 자산을 고치거나 모델링된 지식으로 정의</td><td>UC·Discover에서 직접 수정</td></tr>
@@ -471,7 +473,7 @@
           <text class="sm" x="36" y="202">(모델링된 지식의 원천)</text>
 
           <rect class="w" x="20" y="232" width="220" height="104" rx="10"/>
-          <text class="lbl" x="36" y="258">외부 지식 소스 <tspan class="sm">Beta</tspan></text>
+          <text class="lbl" x="36" y="258">외부 지식 소스</text>
           <text class="txt" x="36" y="284">· Power BI 시맨틱 모델</text>
           <text class="sm" x="36" y="306">측정값·계산 열·관계</text>
           <text class="sm" x="36" y="324">→ 계정 전체 공개 스니펫</text>
@@ -616,8 +618,8 @@
 
         <div class="step">
           <h4>외부 지식으로 확장<span class="who">계정 관리자</span></h4>
-          <label class="chk"><input type="checkbox" data-k="s7a"><span><b>Genie Search</b>: 계정 콘솔 → Genie Ontology → Connect source에서 Google Drive·Jira Cloud·Confluence Cloud 연결. 계정의 모든 소스는 같은 데이터 보관 Geo를 써야 함</span></label>
-          <label class="chk"><input type="checkbox" data-k="s7b"><span><b>외부 지식 소스(Beta)</b>: Power BI 측정값·관계를 가져옴. 이 스니펫은 <b>계정 전체 사용자에게 보이므로</b> 대상 모델을 먼저 검토</span></label>
+          <label class="chk"><input type="checkbox" data-k="s7a"><span><b>Genie Search</b>: 계정 콘솔에서 Genie → Connect source를 눌러 Google Drive·Jira Cloud·Confluence Cloud 연결. 계정의 모든 소스는 같은 데이터 보관 Geo를 써야 함. 기본은 모든 계정 사용자가 쓸 수 있고, 계정 관리자가 Access control에서 특정 사용자·그룹으로 제한할 수 있음(2026-12-09)</span></label>
+          <label class="chk"><input type="checkbox" data-k="s7b"><span><b>외부 지식 소스</b>: Power BI 측정값·관계를 가져옴. 온톨로지와 리니지는 연결마다 켜고 끔. 이 스니펫은 <b>계정 전체 사용자에게 보이므로</b> 대상 모델을 먼저 검토</span></label>
           <label class="chk"><input type="checkbox" data-k="s7c"><span><b>Workday</b>를 사람 정보 소스로 연결해 Genie One 조직도 사용</span></label>
           <div class="ref">참고: <a href="https://docs.databricks.com/aws/en/genie/genie-ontology/search-index">Genie Search index</a> · <a href="https://docs.databricks.com/aws/en/genie/genie-ontology/external-knowledge-sources/">External knowledge sources</a> · <a href="https://docs.databricks.com/aws/en/genie/genie-ontology/connect-people-source">Workday</a></div>
         </div>
@@ -626,7 +628,7 @@
           <h4>외부 에이전트에 연결<span class="who">플랫폼 관리자</span></h4>
           <label class="chk"><input type="checkbox" data-k="s8a"><span>사용자·서비스 주체에 <code>system.ai.genie_one_mcp</code> <code>EXECUTE</code> 권한 부여 → 예시 ③</span></label>
           <label class="chk"><input type="checkbox" data-k="s8b"><span>Claude·ChatGPT·Cursor는 "Databricks Genie" 커넥터/플러그인으로, 그 밖의 MCP 클라이언트는 서버 URL로 연결</span></label>
-          <label class="chk"><input type="checkbox" data-k="s8c"><span>예전 Beta 엔드포인트(<code>/api/2.0/mcp/genie</code>)를 쓰고 있다면 <b>2026-11-30 종료 전에</b> GA 서버로 이전</span></label>
+          <label class="chk"><input type="checkbox" data-k="s8c"><span>예전 Beta 엔드포인트(<code>/api/2.0/mcp/genie</code>)는 <b>2026-11-30에 종료</b>되어 요청이 실패함. 아직 이 주소를 쓰는 클라이언트는 서버 주소를 GA 서버(<code>system.ai.genie_one_mcp</code>)로 바꾸고, OAuth를 쓰면 <code>genie</code> 대신 <code>ai-gateway</code> 범위를 요청</span></label>
           <div class="ref">참고: <a href="https://docs.databricks.com/aws/en/agents/mcp-tools/genie-mcp">Genie One MCP server</a></div>
         </div>
 
@@ -825,21 +827,21 @@ asyncio.run(main())</pre></div>
 
     <section id="status">
       <span class="sec-no">07</span>
-      <h2>기능별 상태 (기준일 2026-11-20)</h2>
+      <h2>기능별 상태 (기준일 2026-12-14)</h2>
       <p>AWS 문서와 Azure Learn 릴리스 노트에서 상태와 날짜가 같습니다. 상태는 바뀔 수 있으니 도입 시점에 다시 확인하세요.</p>
       <div class="tbl-wrap">
         <table class="t status">
           <thead><tr><th>기능</th><th>상태</th><th>날짜</th><th>메모</th></tr></thead>
           <tbody>
             <tr><td>Genie Ontology</td><td><span class="pill ga">GA</span></td><td>2026-11-09</td><td>2026-08-06부터 기본 ON. 스니펫 생성은 현재 과금 없음(변경 가능)</td></tr>
-            <tr><td>Genie Search</td><td><span class="pill ga">GA</span></td><td>2026-11-09</td><td>Google Drive·Jira·Confluence·Workday, SharePoint는 Beta. 현재 과금 없음(변경 가능)</td></tr>
+            <tr><td>Genie Search</td><td><span class="pill ga">GA</span></td><td>2026-11-09</td><td>Google Drive·Jira·Confluence·Workday, SharePoint는 Beta. 현재 과금 없음(변경 가능). 2026-12-09부터 계정 관리자가 사용자·그룹으로 사용 범위 제한 가능</td></tr>
             <tr><td>Pages</td><td><span class="pill ga">GA</span></td><td>2026-11-11</td><td><code>MANAGE PAGES</code> 권한, REST API</td></tr>
             <tr><td>Discover · Domains</td><td><span class="pill ga">GA</span></td><td>2026-10-08</td><td>Domains REST API는 Beta 표기</td></tr>
             <tr><td>메트릭 뷰 파라미터</td><td><span class="pill ga">GA</span></td><td>2026-11-13</td><td>윈도 측정값 GA(2026-10-06)</td></tr>
             <tr><td>메트릭 뷰 간 관계</td><td><span class="pill beta">Beta</span></td><td>2026-10-30</td><td>여러 팩트에 걸친 측정값</td></tr>
-            <tr><td>외부 지식 소스</td><td><span class="pill beta">Beta</span></td><td>2026-11-05</td><td>Power BI만. 계정 콘솔 Previews에서 켬</td></tr>
+            <tr><td>외부 지식 소스</td><td><span class="pill ga">GA</span></td><td>2026-12-03</td><td>Power BI만. Power BI 연결의 리니지 지원. 온톨로지·리니지는 Previews가 아니라 연결마다 켜고 끔. Beta는 2026-11-05</td></tr>
             <tr><td>Genie One MCP 서버</td><td><span class="pill ga">GA</span></td><td>—</td><td><code>system.ai.genie_one_mcp</code>. 기본 OAuth 앱으로 Claude·ChatGPT·Cursor 등 연결(2026-10-27)</td></tr>
-            <tr><td>구 Genie MCP 엔드포인트</td><td><span class="pill eol">종료 예정</span></td><td>2026-11-30</td><td><code>/api/2.0/mcp/genie</code> → GA 서버로 이전</td></tr>
+            <tr><td>구 Genie MCP 엔드포인트</td><td><span class="pill eol">종료</span></td><td>2026-11-30</td><td><code>/api/2.0/mcp/genie</code>. 이후 요청은 실패하므로 GA 서버를 사용</td></tr>
             <tr><td>Microsoft 365 Copilot용 Genie 플러그인</td><td><span class="pill pp">Public Preview</span></td><td>2026-11-11</td><td>Azure Databricks</td></tr>
           </tbody>
         </table>
@@ -847,13 +849,13 @@ asyncio.run(main())</pre></div>
       <p class="muted" style="font-size:14px">참고: <a href="#refs">08 참고 문서</a>의 릴리스 노트(AWS · Azure)</p>
 
       <h3 id="upcoming">준비 중인 기능 (GA 발표 블로그 예고)</h3>
-      <p><a href="https://www.databricks.com/blog/announcing-ga-genie-ontology">GA 발표 블로그</a>(2026-11-11)가 예고한 기능입니다. 출시 일정은 공개되지 않았고, 2026-11-25 기준 공식 문서와 릴리스 노트에는 아직 없습니다. 이름과 범위는 출시 때 달라질 수 있습니다.</p>
+      <p><a href="https://www.databricks.com/blog/announcing-ga-genie-ontology">GA 발표 블로그</a>(2026-11-11)가 예고한 기능입니다. 출시 일정은 공개되지 않았고, 2026-12-14 기준 공식 문서와 릴리스 노트에는 아직 없습니다. 이름과 범위는 출시 때 달라질 수 있습니다.</p>
       <div class="tbl-wrap">
         <table class="t">
           <thead><tr><th>기능</th><th>블로그의 표현</th><th>예고된 내용</th></tr></thead>
           <tbody>
             <tr><td>Ontology Manager</td><td>"coming soon in Beta"</td><td>온톨로지를 살펴보고 큐레이션하는 첫 시각 화면. 데이터 스튜어드는 온톨로지 상태를 점검하고, 공백이 큰 곳을 찾고, 최상위 도메인 구조와 외부 지식 소스를 설정. 도메인 전문가는 자기 영역의 지식을 정리. 정의가 없는데 자주 묻는 개념을 찾아 주고, 검토 대기열에서 학습된 지식을 Page로 승격. 엔터티와 관계를 탐색하는 그래프 보기와 도메인별 계층 보기 제공 (<a href="https://www.databricks.com/resources/demos/videos/genie-ontology">데모 영상</a>)</td></tr>
-            <tr><td>외부 지식 소스 확대</td><td>"coming soon"</td><td>Power BI에 이어 Tableau와 Sigma의 시맨틱 모델에서도 스니펫 생성. 리니지 지원은 그다음 순서("will follow")</td></tr>
+            <tr><td>외부 지식 소스 확대</td><td>"coming soon"</td><td>Power BI에 이어 Tableau와 Sigma의 시맨틱 모델에서도 스니펫 생성. 블로그가 그다음 순서로 예고한 리니지("will follow")는 Power BI 연결에서 먼저 지원됨(2026-12-03)</td></tr>
             <tr><td>Genie Search 커넥터</td><td>"many more connectors coming soon"</td><td>지금의 Google Drive·Jira·Confluence·Workday·SharePoint(Beta) 외에 연결할 수 있는 소스 추가</td></tr>
           </tbody>
         </table>
@@ -868,7 +870,7 @@ asyncio.run(main())</pre></div>
         <div class="grp"><h4>Genie Ontology</h4><ul>
           <li>Genie Ontology <span class="cl">(<a href="https://docs.databricks.com/aws/en/genie/genie-ontology/">AWS</a> · <a href="https://learn.microsoft.com/en-us/azure/databricks/genie/genie-ontology/">Azure</a>)</span></li>
           <li>Genie Search index <span class="cl">(<a href="https://docs.databricks.com/aws/en/genie/genie-ontology/search-index">AWS</a> · <a href="https://learn.microsoft.com/en-us/azure/databricks/genie/genie-ontology/search-index">Azure</a>)</span></li>
-          <li>External knowledge sources <span class="pill beta">Beta</span> <span class="cl">(<a href="https://docs.databricks.com/aws/en/genie/genie-ontology/external-knowledge-sources/">AWS</a> · <a href="https://learn.microsoft.com/en-us/azure/databricks/genie/genie-ontology/external-knowledge-sources/">Azure</a>)</span></li>
+          <li>External knowledge sources <span class="cl">(<a href="https://docs.databricks.com/aws/en/genie/genie-ontology/external-knowledge-sources/">AWS</a> · <a href="https://learn.microsoft.com/en-us/azure/databricks/genie/genie-ontology/external-knowledge-sources/">Azure</a>)</span></li>
           <li>Connect Workday people source <span class="cl">(<a href="https://docs.databricks.com/aws/en/genie/genie-ontology/connect-people-source">AWS</a> · <a href="https://learn.microsoft.com/en-us/azure/databricks/genie/genie-ontology/connect-people-source">Azure</a>)</span></li>
           <li>블로그: Introducing Genie One, Genie Agents, and Genie Ontology <span class="cl">(<a href="https://www.databricks.com/blog/introducing-genie-one-genie-ontology-and-genie-agents">databricks.com</a>)</span></li>
           <li>블로그: Announcing GA of Genie Ontology <span class="cl">(<a href="https://www.databricks.com/blog/announcing-ga-genie-ontology">databricks.com</a>)</span></li>
@@ -891,10 +893,13 @@ asyncio.run(main())</pre></div>
           <li>Genie One <span class="cl">(<a href="https://docs.databricks.com/aws/en/genie-one/">AWS</a> · <a href="https://learn.microsoft.com/en-us/azure/databricks/genie-one/">Azure</a>)</span></li>
           <li>Genie Code <span class="cl">(<a href="https://docs.databricks.com/aws/en/genie-code/">AWS</a> · <a href="https://learn.microsoft.com/en-us/azure/databricks/genie-code/">Azure</a>)</span></li>
           <li>Genie Agents <span class="cl">(<a href="https://docs.databricks.com/aws/en/genie-agents/">AWS</a> · <a href="https://learn.microsoft.com/en-us/azure/databricks/genie-agents/">Azure</a>)</span></li>
+          <li>Genie for Industries <span class="cl">(<a href="https://docs.databricks.com/aws/en/genie-one/genie-for-industries">AWS</a> · <a href="https://learn.microsoft.com/en-us/azure/databricks/genie-one/genie-for-industries">Azure</a>)</span></li>
+          <li>블로그: Power Genie Agents with SNOMED CT and other industry ontologies <span class="cl">(<a href="https://www.databricks.com/blog/power-genie-agents-snomed-ct-and-other-industry-ontologies">databricks.com</a>)</span></li>
           <li>Genie One MCP server <span class="cl">(<a href="https://docs.databricks.com/aws/en/agents/mcp-tools/genie-mcp">AWS</a> · <a href="https://learn.microsoft.com/en-us/azure/databricks/agents/mcp-tools/genie-mcp">Azure</a>)</span></li>
           <li>Genie pricing <span class="cl">(<a href="https://www.databricks.com/product/pricing/genie">databricks.com</a>)</span></li>
         </ul></div>
         <div class="grp"><h4>릴리스 노트</h4><ul>
+          <li>플랫폼 릴리스 노트 2026-12 <span class="cl">(<a href="https://docs.databricks.com/aws/en/release-notes/product/2026/december">AWS</a> · <a href="https://learn.microsoft.com/en-us/azure/databricks/release-notes/product/2026/december">Azure</a>)</span></li>
           <li>플랫폼 릴리스 노트 2026-11 <span class="cl">(<a href="https://docs.databricks.com/aws/en/release-notes/product/2026/november">AWS</a> · <a href="https://learn.microsoft.com/en-us/azure/databricks/release-notes/product/2026/november">Azure</a>)</span></li>
           <li>플랫폼 릴리스 노트 2026-10 <span class="cl">(<a href="https://docs.databricks.com/aws/en/release-notes/product/2026/october">AWS</a> · <a href="https://learn.microsoft.com/en-us/azure/databricks/release-notes/product/2026/october">Azure</a>)</span></li>
           <li>AI/BI · Genie One 릴리스 노트 2026 <span class="cl">(<a href="https://docs.databricks.com/aws/en/ai-bi/release-notes/2026">AWS</a> · <a href="https://learn.microsoft.com/en-us/azure/databricks/ai-bi/release-notes/2026">Azure</a>)</span></li>
@@ -913,7 +918,7 @@ asyncio.run(main())</pre></div>
     </section>
 
     <footer>
-      <p>Databricks 공식 문서·릴리스 노트·공개 블로그를 바탕으로 정리한 한글 자료입니다(기준일 2026-11-20. OntoRank, OntoBricks, 준비 중인 기능은 2026-11-25에 추가). OntoBricks 내용은 Databricks Labs 공개 리포를 따랐습니다. 제품 이름과 상태는 원문을 따릅니다. 실습 결과는 작성 시점에 한 워크스페이스에서 실행한 것이라 환경에 따라 다를 수 있습니다.</p>
+      <p>Databricks 공식 문서·릴리스 노트·공개 블로그를 바탕으로 정리한 한글 자료입니다(기준일 2026-12-14. 2026-11-20 초판, OntoRank·OntoBricks·준비 중인 기능은 2026-11-25에 추가, 기능 상태는 2026-12-14에 갱신). OntoBricks 내용은 Databricks Labs 공개 리포를 따랐습니다. 제품 이름과 상태는 원문을 따릅니다. 실습 결과는 작성 시점에 한 워크스페이스에서 실행한 것이라 환경에 따라 다를 수 있습니다.</p>
       <p>Databricks, Genie, Unity Catalog는 Databricks, Inc.의 상표입니다.</p>
     </footer>
   </main>
