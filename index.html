@@ -371,7 +371,7 @@
         </svg></div>
         <figcaption>Unity Ontology의 구성. Databricks의 Genie Ontology(현 Unity Ontology) 소개 자료 구조를 공식 문서 용어로 다시 그림</figcaption>
       </figure>
-      <div class="callout info"><span class="h">여기서 말하는 '온톨로지'</span><p>OWL처럼 형식 언어로 개념을 하나하나 모델링하는 전통적인 온톨로지와는 다릅니다. 이미 있는 자산(메트릭 뷰·대시보드·쿼리 등)에서 <b>자동으로 학습한 지식</b>과, UC semantics로 <b>사람이 정의한 지식</b>을 합친 컨텍스트 레이어입니다. 처음부터 전부 모델링하지 않아도 바로 쓸 수 있습니다. OWL 기반 온톨로지가 필요한 경우는 아래 <a href="#ontobricks">참고: OntoBricks</a>를 보세요.</p></div>
+      <div class="callout info"><span class="h">여기서 말하는 '온톨로지'</span><p>Unity Ontology는 AI 에이전트가 답할 때 쓰는 비즈니스 컨텍스트 계층입니다. 사람이 UC semantics(도메인·Pages·메트릭 뷰)로 <b>정의하고 인증한 지식</b>과, 이미 있는 자산과 사용 기록에서 <b>자동으로 학습한 지식</b>을 함께 씁니다. 처음부터 전부 정의하지 않아도 학습된 지식으로 바로 동작합니다. OWL(Web Ontology Language, 웹 온톨로지 언어)로 클래스·관계·규칙을 정의하고 논리 추론을 하는 형식 온톨로지와는 목적과 형태가 다릅니다. 형식 온톨로지가 필요하면 아래 <a href="#ontobricks">참고: OntoBricks</a>를 보세요.</p></div>
 
       <h3 id="ontobricks">참고: OWL 기반 온톨로지를 직접 구축한다면 (OntoBricks)</h3>
       <p>형식 온톨로지와 지식 그래프가 필요해서 <a href="https://github.com/databrickslabs/ontobricks">OntoBricks</a>를 직접 구축하는 경우도 있습니다. OntoBricks는 Databricks Labs에 공개된 프로젝트로, Unity Catalog 테이블을 OWL(Web Ontology Language, 웹 온톨로지 언어) 온톨로지와 지식 그래프로 만드는 Databricks App입니다. <b>Unity Ontology의 구성 요소가 아닌 별도 프로젝트</b>이고 푸는 문제도 다릅니다.</p>
