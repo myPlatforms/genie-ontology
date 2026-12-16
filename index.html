@@ -69,6 +69,8 @@
   .card { background: var(--oat); border-radius: 12px; padding: 20px 22px; }
   .card .k { font-size: 12.5px; font-weight: 700; color: var(--lava-d); letter-spacing: .06em; margin-bottom: 6px; }
   .card p:last-child { margin-bottom: 0; }
+  .cards.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (max-width: 700px) { .cards.two { grid-template-columns: 1fr; } }
 
   /* problem illustration */
   .problem { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 18px 0; }
@@ -198,6 +200,7 @@
       <li><a href="#what">02 Unity Ontology란</a></li>
       <li class="sub"><a href="#ontobricks">참고: OntoBricks</a></li>
       <li><a href="#knowledge">03 두 종류의 지식</a></li>
+      <li class="sub"><a href="#manager">Ontology Manager</a></li>
       <li><a href="#how">04 동작 방식</a></li>
       <li><a href="#build">05 구현 체크리스트</a></li>
       <li class="sub"><a href="#ex-metric">예시 ① 메트릭 뷰</a></li>
@@ -279,7 +282,7 @@
       </ul>
       <figure class="diagram">
         <span class="swipe">← 좌우로 밀어서 보기 →</span>
-        <div class="scroll"><svg viewBox="0 0 1000 590" role="img" aria-label="Unity Ontology 구성: 위는 Genie와 외부 에이전트, 가운데는 학습된 지식과 모델링된 지식, 아래는 Unity Catalog·Unity Gateway 거버넌스와 데이터·자산·앱 연결">
+        <div class="scroll"><svg viewBox="0 0 1000 650" role="img" aria-label="Unity Ontology 구성: 위는 Genie와 외부 에이전트, 가운데 Unity Ontology 안에는 학습된 지식·모델링된 지식과 OntoRank, Unity Search, 그 아래 Unity Catalog·Unity Gateway 거버넌스, 오른쪽 위에는 관리 화면인 Ontology Manager, 맨 아래는 데이터·자산·앱 원천">
           <defs>
             <marker id="ar2" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,10 L5,0 L10,10 z" fill="#5A6F77"/></marker>
           </defs>
@@ -291,6 +294,8 @@
             .a-cap{font:700 12.5px 'Noto Sans KR',sans-serif;fill:#5A6F77;letter-spacing:.06em}
             .a-red{font:700 13px 'Noto Sans KR',sans-serif;fill:#E02E1B}
             .a-pill{font:700 12px 'Noto Sans KR',sans-serif;fill:#fff}
+            .a-chip{font:700 12.5px 'Noto Sans KR',sans-serif;fill:#0B2026}
+            .a-xs{font:400 12px 'Noto Sans KR',sans-serif;fill:#5A6F77}
           </style>
           <!-- users -->
           <line x1="40" y1="18" x2="400" y2="18" stroke="#C9C5BE" stroke-width="1.5"/>
@@ -300,8 +305,13 @@
           <!-- consumers -->
           <rect x="40" y="40" width="440" height="74" rx="10" fill="#fff" stroke="#FF3621" stroke-width="1.6"/>
           <image href="https://www.databricks.com/sites/default/files/2026-03/icon-genie.svg" x="58" y="58" width="36" height="36"/>
-          <text class="a-lbl" x="106" y="72">Genie</text>
-          <text class="a-sm" x="106" y="96">Genie One · Genie Code · Genie Agents</text>
+          <text class="a-lbl" x="106" y="83">Genie</text>
+          <rect x="172" y="64" width="62" height="26" rx="13" fill="#FFEDE9" stroke="#FFD6CD"/>
+          <text class="a-chip" x="203" y="82" text-anchor="middle">One</text>
+          <rect x="242" y="64" width="80" height="26" rx="13" fill="#FFEDE9" stroke="#FFD6CD"/>
+          <text class="a-chip" x="282" y="82" text-anchor="middle">Agents</text>
+          <rect x="330" y="64" width="66" height="26" rx="13" fill="#FFEDE9" stroke="#FFD6CD"/>
+          <text class="a-chip" x="363" y="82" text-anchor="middle">Code</text>
           <rect x="520" y="40" width="440" height="74" rx="10" fill="#fff" stroke="#C98A12" stroke-width="1.6"/>
           <text class="a-lbl" x="540" y="72">모든 에이전트 · 클라이언트 · 앱</text>
           <text class="a-sm" x="540" y="96">Claude · ChatGPT · Cursor · 직접 만든 에이전트</text>
@@ -313,26 +323,33 @@
           <text class="a-sm" x="752" y="140">Genie One MCP 서버</text>
 
           <!-- ontology -->
-          <rect x="40" y="154" width="920" height="232" rx="14" fill="#FFEDE9" stroke="#FFD6CD"/>
-          <text class="a-big" x="500" y="186" text-anchor="middle">Unity Ontology</text>
-          <text class="a-red" x="500" y="208" text-anchor="middle">AI 에이전트를 위한 통합 컨텍스트 레이어</text>
+          <rect x="40" y="154" width="920" height="358" rx="14" fill="#FFEDE9" stroke="#FFD6CD"/>
+          <image href="assets/genie-ontology-icon.svg" x="393" y="171" width="24" height="24"/>
+          <text class="a-big" x="508" y="190" text-anchor="middle">Unity Ontology</text>
+          <text class="a-red" x="500" y="213" text-anchor="middle">엔터프라이즈 AI를 위한 개방형, 거버넌스가 적용된 컨텍스트 레이어</text>
 
-          <rect x="62" y="226" width="270" height="140" rx="10" fill="#fff" stroke="#E3E0DA"/>
-          <text class="a-lbl" x="82" y="256">학습된 지식</text>
-          <text class="a-txt" x="82" y="280">자동으로 발견한 컨텍스트</text>
-          <text class="a-sm" x="82" y="306">기존 자산·사용 이력에서 정의, 규칙,</text>
-          <text class="a-sm" x="82" y="326">관계를 스니펫으로 추출·유지</text>
-          <text class="a-sm" x="82" y="350">권위 점수: 출처 · 빈도 · 최신성</text>
+          <!-- Ontology Manager: management surface, not on the retrieval path -->
+          <rect x="752" y="166" width="190" height="52" rx="10" fill="#fff" stroke="#5A6F77" stroke-width="1.3" stroke-dasharray="5 4"/>
+          <text class="a-chip" x="768" y="187">Ontology Manager</text>
+          <text class="a-xs" x="768" y="207">관리 화면 · Ontology 탭</text>
 
-          <rect x="668" y="226" width="270" height="140" rx="10" fill="#fff" stroke="#FF3621" stroke-width="1.6"/>
-          <text class="a-lbl" x="688" y="256">모델링된 지식</text>
-          <text class="a-red" x="918" y="256" text-anchor="end">우선 적용</text>
-          <text class="a-txt" x="688" y="280">명시적으로 정의한 비즈니스 시맨틱</text>
-          <text class="a-sm" x="688" y="306">메트릭 뷰(KPI) · 도메인 · Pages</text>
-          <text class="a-sm" x="688" y="326">인증·폐기 · 큐레이션된 Genie Agents</text>
-          <text class="a-sm" x="688" y="350">Unity Catalog semantics로 관리</text>
+          <rect x="62" y="232" width="270" height="140" rx="10" fill="#fff" stroke="#E3E0DA"/>
+          <text class="a-lbl" x="82" y="262">학습된 지식</text>
+          <text class="a-txt" x="82" y="286">자동으로 발견한 컨텍스트</text>
+          <text class="a-sm" x="82" y="312">기존 자산·사용 이력에서 정의, 규칙,</text>
+          <text class="a-sm" x="82" y="332">관계를 스니펫으로 추출·유지</text>
+          <text class="a-sm" x="82" y="356">권위 점수: 출처 · 빈도 · 최신성</text>
+
+          <rect x="668" y="232" width="270" height="140" rx="10" fill="#fff" stroke="#FF3621" stroke-width="1.6"/>
+          <text class="a-lbl" x="688" y="262">모델링된 지식</text>
+          <text class="a-red" x="918" y="262" text-anchor="end">우선 적용</text>
+          <text class="a-txt" x="688" y="286">명시적으로 정의한 비즈니스 시맨틱</text>
+          <text class="a-sm" x="688" y="312">메트릭 뷰(KPI) · 도메인 · Pages</text>
+          <text class="a-sm" x="688" y="332">인증·폐기 · 큐레이션된 Genie Agents</text>
+          <text class="a-sm" x="688" y="356">Unity Catalog semantics로 관리</text>
 
           <!-- knowledge graph motif -->
+          <g transform="translate(0,6)">
           <ellipse cx="500" cy="300" rx="128" ry="66" fill="none" stroke="#FF8A75" stroke-width="1.5" stroke-dasharray="5 5"/>
           <g stroke="#C9C5BE" stroke-width="1.2">
             <line x1="430" y1="280" x2="470" y2="262"/><line x1="470" y1="262" x2="520" y2="276"/><line x1="520" y1="276" x2="565" y2="258"/>
@@ -349,28 +366,40 @@
           <text class="a-red" x="634" y="352" text-anchor="middle">권한</text>
           <line x1="332" y1="296" x2="370" y2="296" stroke="#5A6F77" stroke-width="1.4"/>
           <line x1="630" y1="296" x2="668" y2="296" stroke="#5A6F77" stroke-width="1.4"/>
+          </g>
+          <text class="a-lbl" x="500" y="394" text-anchor="middle">OntoRank</text>
+
+          <!-- Unity Search -->
+          <rect x="290" y="406" width="420" height="34" rx="17" fill="#fff" stroke="#E3E0DA"/>
+          <text class="a-lbl" x="312" y="428">Unity Search</text>
+          <text class="a-sm" x="430" y="428">업무 문서 검색 색인 · Genie One에서 사용</text>
 
           <!-- governance -->
-          <rect x="40" y="402" width="920" height="54" rx="10" fill="#E8F6EF" stroke="#B5E3CF"/>
-          <image href="https://www.databricks.com/sites/default/files/2026-01/icon-unity-catalog.svg" x="62" y="415" width="28" height="28"/>
-          <text class="a-lbl" x="98" y="435">Unity Catalog</text>
-          <image href="https://www.databricks.com/sites/default/files/2026-08/icon-unity-ai-gateway.svg" x="236" y="415" width="28" height="28"/>
-          <text class="a-lbl" x="272" y="435">Unity Gateway</text>
-          <text class="a-sm" x="940" y="435" text-anchor="end">거버넌스 기반 접근 · 사용자는 볼 수 있는 자산에서 나온 지식만 사용</text>
+          <line x1="62" y1="456" x2="938" y2="456" stroke="#FFD6CD" stroke-width="1.2"/>
+          <text class="a-sm" x="62" y="490">거버넌스 기반 접근</text>
+          <image href="https://www.databricks.com/sites/default/files/2026-01/icon-unity-catalog.svg" x="306" y="470" width="28" height="28"/>
+          <text class="a-lbl" x="342" y="490">Unity Catalog</text>
+          <line x1="500" y1="468" x2="500" y2="500" stroke="#FFD6CD" stroke-width="1.2"/>
+          <image href="https://www.databricks.com/sites/default/files/2026-08/icon-unity-ai-gateway.svg" x="546" y="470" width="28" height="28"/>
+          <text class="a-lbl" x="582" y="490">Unity Gateway</text>
+          <text class="a-sm" x="938" y="490" text-anchor="end">볼 수 있는 자산의 지식만 사용</text>
 
           <!-- connectivity -->
-          <rect x="40" y="472" width="920" height="100" rx="10" fill="#fff" stroke="#E3E0DA"/>
-          <text class="a-cap" x="60" y="496">원천 · 개방형 연결</text>
-          <text class="a-lbl" x="60" y="526">레이크하우스 데이터</text>
-          <text class="a-sm" x="60" y="550">Delta · Iceberg 테이블</text>
-          <text class="a-lbl" x="268" y="526">연합 데이터</text>
-          <text class="a-sm" x="268" y="550">Lakehouse Federation</text>
-          <text class="a-lbl" x="460" y="526">워크스페이스 자산</text>
-          <text class="a-sm" x="460" y="550">메트릭 뷰 · 대시보드 · 쿼리 · Genie Agents</text>
-          <text class="a-lbl" x="742" y="526">업무 앱 · 지식 시스템</text>
-          <text class="a-sm" x="742" y="550">Unity Search · 외부 지식 소스</text>
+          <rect x="40" y="530" width="920" height="104" rx="10" fill="#fff" stroke="#E3E0DA"/>
+          <text class="a-cap" x="60" y="554">원천 · 개방형 연결</text>
+          <text class="a-lbl" x="60" y="584">레이크하우스 데이터</text>
+          <text class="a-sm" x="60" y="606">Delta · Iceberg 테이블</text>
+          <text class="a-lbl" x="262" y="584">연합 데이터</text>
+          <text class="a-sm" x="262" y="606">Lakehouse Federation</text>
+          <text class="a-sm" x="262" y="624">BigQuery · Snowflake · SQL Server 등</text>
+          <text class="a-lbl" x="520" y="584">워크스페이스 자산</text>
+          <text class="a-sm" x="520" y="606">메트릭 뷰 · 대시보드 · 쿼리</text>
+          <text class="a-sm" x="520" y="624">Genie Agents</text>
+          <text class="a-lbl" x="736" y="584">업무 앱 · 지식 시스템</text>
+          <text class="a-sm" x="736" y="606">Google Drive · Jira · Confluence</text>
+          <text class="a-sm" x="736" y="624">Workday · Power BI</text>
         </svg></div>
-        <figcaption>Unity Ontology의 구성. Databricks의 Genie Ontology(현 Unity Ontology) 소개 자료 구조를 공식 문서 용어로 다시 그림</figcaption>
+        <figcaption>Unity Ontology의 구성. Databricks의 Unity Ontology 소개 자료 구조를 공식 문서 용어로 다시 그림. OntoRank는 GA 발표 블로그의 명칭이고, Ontology Manager는 공식 문서를 바탕으로 더한 관리 화면(질문에 답하는 경로 밖)</figcaption>
       </figure>
       <div class="callout info"><span class="h">여기서 말하는 '온톨로지'</span><p>Unity Ontology는 AI 에이전트가 답할 때 쓰는 비즈니스 컨텍스트 계층입니다. 사람이 UC semantics(도메인·Pages·메트릭 뷰)로 <b>정의하고 인증한 지식</b>과, 이미 있는 자산과 사용 기록에서 <b>자동으로 학습한 지식</b>을 함께 씁니다. 처음부터 전부 정의하지 않아도 학습된 지식으로 바로 동작합니다. OWL(Web Ontology Language, 웹 온톨로지 언어)로 클래스·관계·규칙을 정의하고 논리 추론을 하는 형식 온톨로지와는 목적과 형태가 다릅니다. 형식 온톨로지가 필요하면 아래 <a href="#ontobricks">참고: OntoBricks</a>를 보세요.</p></div>
 
@@ -424,6 +453,14 @@
         </table>
       </div>
 
+      <h3>모델링된 지식을 이루는 네 가지</h3>
+      <div class="cards two">
+        <div class="card"><div class="k">메트릭 뷰</div><p>측정값과 차원으로 KPI를 한 번 정의해 두면 SQL·대시보드·Genie가 같은 정의를 씁니다. → <a href="#ex-metric">예시 ①</a></p></div>
+        <div class="card"><div class="k">Pages</div><p>도메인 안에 용어·약어·개념을 정의하는 문서입니다. 초안으로 쓰고 게시하며, Genie One은 Page 정의를 학습된 지식보다 우선하고 답변에 인용합니다.</p></div>
+        <div class="card"><div class="k">도메인 (Domains)</div><p>업무 기준으로 자산을 묶는 단위입니다. Discover에서 도메인별로 자산을 찾고, 도메인 권한으로 누가 관리할지 정합니다.</p></div>
+        <div class="card"><div class="k">인증 · 폐기</div><p>믿을 자산에는 인증을, 낡은 자산에는 폐기를 표시해 에이전트가 무엇을 믿을지 알려 줍니다. → <a href="#ex-cert">예시 ②</a></p></div>
+      </div>
+
       <h3>스니펫은 이런 모습입니다</h3>
       <div class="cards">
         <div class="card"><div class="k">지표 정의</div><p>"'활성 사용자'는 모든 플랫폼에서 중복을 제거한 고유 사용자다."</p></div>
@@ -438,15 +475,40 @@
 
       <h3>충돌하면 누가 이기나</h3>
       <p>Genie는 <b>인증 여부, 인기도, 작성자</b> 같은 신호로 원천의 권위를 판단합니다. 같은 주제라면 일반적으로 <b>모델링된 지식 · 인증된 자산 · 큐레이션된 Genie Agents</b>가 학습된 지식보다 우선합니다. 그래도 판단할 수 없으면 사용자에게 되묻습니다.</p>
+
+      <h3 id="manager">Ontology Manager: 온톨로지를 보고 다듬는 화면</h3>
+      <p>Ontology Manager는 조직이 Unity Ontology를 <b>탐색하고, 다듬고, 점검하는</b> 화면입니다. 워크스페이스의 Discover 페이지나 Genie One에서 <b>Ontology</b> 탭을 누르면 열립니다. 옆의 Browse 탭은 기존 Discover 화면입니다. 질문에 답하는 경로에 끼어드는 구성 요소가 아니라, 사람이 학습된 지식과 모델링된 지식을 함께 보고 관리하는 곳입니다.</p>
+      <div class="cards two">
+        <div class="card"><div class="k">탐색</div><p>온톨로지가 도메인 지도로 보입니다. 도메인을 누르면 하위 도메인과 그 안의 Pages·스니펫·메트릭 뷰·Genie Agents를 봅니다.</p></div>
+        <div class="card"><div class="k">건강 지표</div><p>최근 30일 동안 Genie One 대화가 온톨로지를 어떻게 썼는지 조회·인용 지표로 보여 줍니다. 전체 또는 도메인별로 봅니다.</p></div>
+        <div class="card"><div class="k">Review queue</div><p>만들 도메인, 더 넓게 공유할 자산 같은 Genie의 제안을 설명과 함께 보고 반영합니다.</p></div>
+        <div class="card"><div class="k">작성</div><p><b>Create</b>로 도메인·하위 도메인·Page를 직접 만들거나, <b>Ask Genie Code</b>와 <b>Import knowledge</b>로 만듭니다. 관리자는 Admin 탭에서 지식 소스와 Power BI 온톨로지 설정을 관리합니다.</p></div>
+      </div>
+      <ul class="spark">
+        <li><b>도메인 관리</b>: 도메인·Page를 만들고 관리하며 제안을 반영하려면 <code>MANAGE DOMAIN</code> 또는 <code>MANAGE DISCOVER</code>가 필요합니다.</li>
+        <li><b>Page 게시</b>: 해당 도메인의 <code>MANAGE PAGES</code>가 필요합니다.</li>
+        <li><b>지식 소스 점검</b>: 워크스페이스 관리자와 계정 관리자가 합니다.</li>
+        <li><b>그 밖의 사용자</b>: 온톨로지를 둘러보되 권한이 있는 도메인·자산·Pages·스니펫만 봅니다.</li>
+      </ul>
+      <div class="callout warn"><span class="h">쓰기 전에 확인할 것</span>
+        <ul>
+          <li>Ask Genie Code는 따로 확인을 묻지 않고 바로 바꿉니다. 도메인과 그 안의 Page 삭제도 포함되고, 되돌릴 수 없습니다.</li>
+          <li>Genie One에서 연 Ontology Manager에서는 Genie Code를 쓸 수 없습니다.</li>
+          <li>새 도메인은 게시하기 전까지 초안이라 도메인 관리자와 관리자만 봅니다.</li>
+          <li>Refresh는 화면의 정보만 다시 읽고 수집을 새로 시작하지 않습니다.</li>
+          <li>규정 준수 보안 프로필을 쓰는 워크스페이스는 Discover Page가 기본으로 꺼져 있어 워크스페이스 관리자가 켜야 합니다.</li>
+        </ul>
+      </div>
+      <p class="muted" style="font-size:14px">출처: 공식 문서 <a href="https://docs.databricks.com/aws/en/unity-ontology/ontology-manager">Ontology Manager</a>(2026-12-16 확인). 운영 중에 무엇을 볼지는 <a href="#build">05 구현 체크리스트</a>의 "운영하며 다듬기"에 있습니다.</p>
     </section>
 
     <section id="how">
       <span class="sec-no">04</span>
       <h2>동작 방식</h2>
-      <p>원천에서 지식을 모아 두고, 질문이 들어오면 <b>권한을 적용해 관련 있는 지식만 골라</b> 에이전트의 추론에 넣습니다.</p>
+      <p>원천에서 지식을 모아 두고, 질문이 들어오면 <b>권한을 적용해 관련 있는 지식만 골라</b> 에이전트의 추론에 넣습니다. 외부 에이전트는 MCP 도구로 새로 알게 된 규칙을 <b>초안 Page로 저장</b>하고 어떤 검색 결과를 썼는지 <b>피드백</b>을 보낼 수 있습니다. 초안 Page는 담당자가 검토해 게시합니다.</p>
       <figure class="diagram">
         <span class="swipe">← 좌우로 밀어서 보기 →</span>
-        <div class="scroll"><svg viewBox="0 0 1000 470" role="img" aria-label="Unity Ontology 동작 흐름: 원천에서 지식을 모으고, 질문 시점에 권한과 권위로 골라 각 에이전트에 제공">
+        <div class="scroll"><svg viewBox="0 0 1000 540" role="img" aria-label="Unity Ontology 동작 흐름: 원천에서 지식을 모으고, 질문 시점에 권한과 권위로 골라 각 에이전트에 제공하며, 외부 에이전트는 MCP 도구로 초안 Page와 피드백을 되돌려 줌">
           <defs>
             <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5A6F77"/></marker>
           </defs>
@@ -460,7 +522,7 @@
           </style>
           <!-- column captions -->
           <text class="cap" x="20" y="26">① 원천</text>
-          <text class="cap" x="282" y="26">② GENIE ONTOLOGY</text>
+          <text class="cap" x="282" y="26">② UNITY ONTOLOGY</text>
           <text class="cap" x="566" y="26">③ 질문 시점</text>
           <text class="cap" x="826" y="26">④ 사용처</text>
 
@@ -553,8 +615,14 @@
           <path class="ln" d="M788 226 H826" marker-end="url(#ar)"/>
           <path class="ln" d="M788 372 H826" marker-end="url(#ar)"/>
           <path class="ln" d="M240 402 H282" marker-end="url(#ar)"/>
+
+          <!-- contribute back (external agents via MCP tools) -->
+          <path d="M906 454 V486 H405 V460" fill="none" stroke="#FF3621" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ar)"/>
+          <text class="cap" x="420" y="508">⑤ 되돌려 주기 (MCP 도구)</text>
+          <text class="sm" x="600" y="508">ontology_create_page: 초안 Page 저장 → 담당자 검토·게시</text>
+          <text class="sm" x="600" y="526">ontology_submit_feedback: 쓴 검색 결과와 유용성 보고</text>
         </svg></div>
-        <figcaption>공식 문서 Unity Ontology · Unity Search · Genie One MCP 설명을 바탕으로 다시 그림. Unity Search로 가져온 문서 내용은 Genie One에서만 쓰고 Genie Code는 쓰지 않음</figcaption>
+        <figcaption>공식 문서 Unity Ontology · Unity Search · Genie One MCP · Unity Ontology MCP 도구 설명을 바탕으로 다시 그림. Unity Search로 가져온 문서 내용은 Genie One에서만 쓰고 Genie Code는 쓰지 않음. 서버에 읽기 전용 정책을 걸면 ⑤의 두 도구는 빠짐</figcaption>
       </figure>
       <p class="muted" style="font-size:14px">공식 블로그는 이 순위 알고리즘을 <b>OntoRank</b>라고 부르고 "PageRank와 비슷한 방식"이라고 소개합니다. 정의가 어디서 왔는지, 작성자의 상대적 권위, 얼마나 자주 쓰이는지, 인증되고 널리 쓰이는 자산과 얼마나 가까운지, 얼마나 최신인지를 따져 가중치를 줍니다. <a href="https://www.databricks.com/blog/announcing-ga-genie-ontology">GA 발표 블로그</a>에 따르면 Unity Search로 색인한 문서와 조직 디렉터리(Workday)의 팀 관계도 이 판단에 반영됩니다. 공식 문서는 OntoRank라는 이름 없이 스니펫마다 출처·사용 빈도·최신성으로 매기는 "권위 점수(authority score)"로 설명하고, 학습된 지식과 모델링된 지식이 충돌하면 모델링된 지식을 우선합니다. 신호별 가중치는 공개 자료에 나와 있지 않습니다.</p>
     </section>
@@ -866,7 +934,7 @@ asyncio.run(main())</pre></div>
           </tbody>
         </table>
       </div>
-      <p>Ontology Manager로 점검하는 방법은 <a href="#build">05 구현 체크리스트</a>의 "운영하며 다듬기"에 넣었습니다.</p>
+      <p>Ontology Manager의 기능과 권한은 <a href="#manager">03절</a>, 점검하는 방법은 <a href="#build">05 구현 체크리스트</a>의 "운영하며 다듬기"에 넣었습니다.</p>
     </section>
 
     <section id="refs">
