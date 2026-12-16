@@ -401,7 +401,7 @@
           <text class="a-sm" x="736" y="606">Google Drive · Jira · Confluence</text>
           <text class="a-sm" x="736" y="624">Workday · Power BI</text>
         </svg></div>
-        <figcaption>Unity Ontology의 구성. Databricks의 Unity Ontology 소개 자료 구조를 공식 문서 용어로 다시 그림.<br>OntoRank는 GA 발표 블로그의 명칭이고, Ontology Manager는 공식 문서를 바탕으로 더한 관리 화면</figcaption>
+        <figcaption>Unity Ontology의 구성. <a href="https://www.databricks.com/blog/announcing-ga-genie-ontology">GA 발표 블로그</a>의 구성도(개명 전 Genie Ontology 표기)를 공식 문서 용어로 다시 그림.<br>OntoRank는 같은 블로그의 명칭이고, Ontology Manager는 공식 문서를 바탕으로 더한 관리 화면</figcaption>
       </figure>
       <div class="callout info"><span class="h">여기서 말하는 '온톨로지'</span><p>Unity Ontology는 AI 에이전트가 답할 때 쓰는 비즈니스 컨텍스트 계층입니다. 사람이 UC semantics(도메인·Pages·메트릭 뷰)로 <b>정의하고 인증한 지식</b>과, 이미 있는 자산과 사용 기록에서 <b>자동으로 학습한 지식</b>을 함께 씁니다. 처음부터 전부 정의하지 않아도 학습된 지식으로 바로 동작합니다. OWL(Web Ontology Language, 웹 온톨로지 언어)로 클래스·관계·규칙을 정의하고 논리 추론을 하는 형식 온톨로지와는 목적과 형태가 다릅니다. 형식 온톨로지가 필요하면 아래 <a href="#ontobricks">참고: OntoBricks</a>를 보세요.</p></div>
 
@@ -431,7 +431,7 @@
         <ul>
           <li>Databricks Labs 프로젝트는 Databricks의 공식 지원 대상이 아닙니다. 문제가 생기면 지원 티켓이 아니라 GitHub Issues에 올리고, 답변 기한은 없습니다.</li>
           <li>라이선스는 Databricks License입니다. Databricks 서비스를 이용하는 범위 안에서만 쓸 수 있습니다.</li>
-          <li>아직 1.0 이전(0.9.x)이라 릴리스 사이에 동작이 바뀔 수 있습니다. 배포, 업그레이드, 권한 설정과 Lakebase·SQL 웨어하우스·LLM 사용 비용은 구축한 쪽이 맡습니다.</li>
+          <li>아직 1.0 이전(0.9.x)이라 릴리스 사이에 동작이 바뀔 수 있습니다. 배포, 업그레이드, 권한 설정과 Lakehouse·Lakebase·LLM 사용 비용은 구축한 쪽이 맡습니다.</li>
         </ul>
       </div>
       <p class="muted" style="font-size:14px">출처: OntoBricks 리포의 README, Get Started, MCP 문서, LICENSE (v0.9.3, 2026-11-25 확인)</p>
@@ -544,11 +544,12 @@
           <text class="sm" x="36" y="306">측정값·계산 열·관계</text>
           <text class="sm" x="36" y="324">→ 계정 전체 공개 스니펫</text>
 
-          <rect class="w" x="20" y="350" width="220" height="104" rx="10"/>
-          <text class="lbl" x="36" y="376">Unity Search</text>
-          <text class="txt" x="36" y="402">· Google Drive · Jira</text>
-          <text class="txt" x="36" y="424">· Confluence · Workday</text>
-          <text class="sm" x="36" y="444">원본 권한 그대로 · Genie One 전용</text>
+          <rect class="w" x="20" y="350" width="220" height="116" rx="10"/>
+          <text class="lbl" x="36" y="376">업무 앱 · 지식 시스템</text>
+          <text class="txt" x="36" y="400">· Google Drive · Jira</text>
+          <text class="txt" x="36" y="420">· Confluence · Workday</text>
+          <text class="sm" x="36" y="442">Unity Search로 색인</text>
+          <text class="sm" x="36" y="458">원본 권한 그대로 · Genie One 전용</text>
 
           <!-- ontology -->
           <rect x="282" y="42" width="246" height="412" rx="12" fill="#FFEDE9" stroke="#FFD6CD"/>
@@ -989,6 +990,7 @@ asyncio.run(main())</pre></div>
             <dt>메트릭 뷰 (metric view)</dt><dd>측정값과 차원을 YAML로 한 번 정의해 재사용하는 UC 객체. 그룹화는 조회 시점에 결정</dd>
             <dt>도메인 (domain)</dt><dd>자산을 사업 기준으로 묶는 계층. governed tag로 구성하고 Discover에서 탐색</dd>
             <dt>Pages</dt><dd>도메인별로 관리하는 공식 용어 정의 문서. 사람과 Genie One이 함께 참조</dd>
+            <dt>Ontology Manager</dt><dd>Discover 페이지(또는 Genie One)의 Ontology 탭. 온톨로지를 탐색·작성하고 최근 30일 사용 지표와 Genie의 제안을 보는 관리 화면 (→ <a href="#manager">03절</a>)</dd>
             <dt>MCP</dt><dd>Model Context Protocol. 에이전트가 외부 도구·데이터에 접속하는 표준 규약</dd>
           </dl>
         </div>
