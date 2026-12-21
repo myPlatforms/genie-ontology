@@ -211,7 +211,7 @@
       <li class="sub"><a href="#upcoming">준비 중인 기능</a></li>
       <li><a href="#refs">08 참고 문서·용어</a></li>
     </ol>
-    <div class="toc-foot">기준일 2026-12-16<br>공식 문서 기준 한글 정리</div>
+    <div class="toc-foot">기준일 2026-12-21<br>공식 문서 기준 한글 정리</div>
   </nav>
 
   <main>
@@ -221,8 +221,8 @@
       <h1>Databricks <span class="accent">Unity Ontology</span></h1>
       <p class="lead">AI 에이전트가 테이블 이름이 아니라 <b>회사의 비즈니스 언어</b>로 답하게 만드는 컨텍스트 레이어. 무엇이고 어떻게 동작하는지, 그리고 무엇부터 준비하면 되는지 정리했습니다.</p>
       <div class="meta">
-        <span>기준일 2026-12-16 (2026-11-20 초판)</span>
-        <span>2026-12-15 이름 변경: Genie Ontology → Unity Ontology, Genie Search → Unity Search</span>
+        <span>기준일 2026-12-21 (2026-11-20 초판)</span>
+        <span>2026-12-17 이름 변경: Genie Ontology → Unity Ontology, Genie Search → Unity Search</span>
         <span>AWS · Azure 공식 문서와 릴리스 노트 기준</span>
         <span>대상: 데이터 스튜어드 · 분석/AI 플랫폼 담당자</span>
       </div>
@@ -277,7 +277,7 @@
       <p>공식 문서는 Unity Ontology(구 Genie Ontology)를 <b>Genie One을 비롯한 AI 에이전트에게 조직의 비즈니스 맥락을 주는 컨텍스트 계층</b>으로 설명합니다. 핵심은 세 가지입니다.</p>
       <ul class="spark">
         <li><b>하나의 온톨로지를 여러 곳에서 씁니다.</b> Genie One과 Genie Code가 같은 온톨로지를 검색하므로, 한 번 정리한 컨텍스트가 두 곳에 모두 적용됩니다.</li>
-        <li><b>외부 에이전트도 씁니다.</b> 다른 플랫폼의 에이전트는 Genie One MCP(Model Context Protocol) 서버로 접근하고, 이때도 같은 Unity Catalog(UC) 권한이 적용됩니다. 이 서버에는 온톨로지를 검색하고 초안 Page를 저장하는 Unity Ontology 도구가 함께 들어 있습니다(2026-12-15).</li>
+        <li><b>외부 에이전트도 씁니다.</b> 다른 플랫폼의 에이전트는 Genie One MCP(Model Context Protocol) 서버로 접근하고, 이때도 같은 Unity Catalog(UC) 권한이 적용됩니다. 이 서버에는 온톨로지를 검색하고 초안 Page를 저장하는 Unity Ontology 도구가 함께 들어 있습니다(2026-12-17).</li>
         <li><b>권한을 지킵니다.</b> 사용자는 자신이 접근할 수 있는 자산에서 나온 지식만 봅니다.</li>
       </ul>
       <figure class="diagram">
@@ -498,7 +498,7 @@
           <li>Genie One에서 연 Ontology Manager에서는 Genie Code를 쓸 수 없습니다.</li>
           <li>새 도메인은 게시하기 전까지 초안이라 도메인 관리자와 관리자만 봅니다.</li>
           <li>Refresh는 화면의 정보만 다시 읽고 수집을 새로 시작하지 않습니다.</li>
-          <li>규정 준수 보안 프로필을 쓰는 워크스페이스는 Discover Page가 기본으로 꺼져 있어 워크스페이스 관리자가 켜야 합니다.</li>
+          <li>규정 준수 보안 프로필을 쓰는 워크스페이스에서도 Pages는 기본으로 사용할 수 있습니다. 단 선택한 표준이 없거나 HIPAA·PCI-DSS·C5·TISAX·HITRUST인 경우에만 가능하고, 다른 표준을 선택한 워크스페이스는 Pages를 사용할 수 없습니다.</li>
         </ul>
       </div>
       <p class="muted" style="font-size:14px">출처: 공식 문서 <a href="https://docs.databricks.com/aws/en/unity-ontology/ontology-manager">Ontology Manager</a>(2026-12-16 확인). 운영 중에 무엇을 볼지는 <a href="#build">05 구현 체크리스트</a>의 "운영하며 다듬기"에 있습니다.</p>
@@ -642,7 +642,7 @@
           <label class="chk"><input type="checkbox" data-k="s0a"><span>Genie One을 쓸 수 있는 워크스페이스인지, 사용자에게 SQL 웨어하우스 권한이 있는지 확인</span></label>
           <label class="chk"><input type="checkbox" data-k="s0b"><span>CMK(Customer-Managed Key, 고객 관리 키) 요건 확인: <b>온톨로지 스니펫과 Pages는 CMK를 지원하지 않음</b>(Databricks 관리 키로 암호화)</span></label>
           <label class="chk"><input type="checkbox" data-k="s0c"><span>Pages 데이터는 여러 리전에 복제될 수 있으므로 <b>개인정보·규제 데이터는 Pages에 쓰지 않는다</b>는 작성 규칙 공지</span></label>
-          <label class="chk"><input type="checkbox" data-k="s0d"><span>규정 준수 보안 프로필(compliance security profile)을 쓰면 Pages 사용 가능 표준(HIPAA·PCI-DSS·C5·TISAX·HITRUST)인지, Discover 기능을 켰는지 확인</span></label>
+          <label class="chk"><input type="checkbox" data-k="s0d"><span>규정 준수 보안 프로필(compliance security profile)을 쓰면 Pages 사용 가능 조건(표준 미선택 또는 HIPAA·PCI-DSS·C5·TISAX·HITRUST)인지 확인. 다른 규정 준수 표준을 선택한 워크스페이스는 Pages를 사용할 수 없음. Discover 기능이 켜져 있는지도 확인</span></label>
           <div class="ref">참고: <a href="https://docs.databricks.com/aws/en/unity-ontology/">Unity Ontology</a> · <a href="https://docs.databricks.com/aws/en/uc-semantics/pages">Pages</a> · <a href="https://docs.databricks.com/aws/en/uc-semantics/domains">Domains</a></div>
         </div>
 
@@ -702,7 +702,7 @@
           <label class="chk"><input type="checkbox" data-k="s8a"><span>사용자·서비스 주체에 <code>system.ai.genie_one_mcp</code> <code>EXECUTE</code> 권한 부여 → 예시 ③</span></label>
           <label class="chk"><input type="checkbox" data-k="s8b"><span>Claude·ChatGPT·Cursor는 "Databricks Genie" 커넥터/플러그인으로, 그 밖의 MCP 클라이언트는 서버 URL로 연결</span></label>
           <label class="chk"><input type="checkbox" data-k="s8c"><span>예전 Beta 엔드포인트(<code>/api/2.0/mcp/genie</code>)는 <b>2026-11-30에 종료</b>되어 요청이 실패함. 아직 이 주소를 쓰는 클라이언트는 서버 주소를 GA 서버(<code>system.ai.genie_one_mcp</code>)로 바꾸고, OAuth를 쓰면 <code>genie</code> 대신 <code>ai-gateway</code> 범위를 요청</span></label>
-          <label class="chk"><input type="checkbox" data-k="s8d"><span>같은 서버에 <b>Unity Ontology 도구</b>가 들어 있음(2026-12-15): <code>ontology_search</code>(질문에 맞는 스니펫·Page 검색), <code>ontology_get_asset_info</code>, <code>ontology_list_domains</code>, <code>ontology_create_page</code>(배운 지식을 초안 Page로 저장), <code>ontology_submit_feedback</code>. 호출은 호출한 사용자·서비스 주체 권한으로 실행되고, 서버에 읽기 전용 정책을 걸면 Page 저장·피드백 도구는 빠짐</span></label>
+          <label class="chk"><input type="checkbox" data-k="s8d"><span>같은 서버에 <b>Unity Ontology 도구</b>가 들어 있음(2026-12-17): <code>ontology_search</code>(질문에 맞는 스니펫·Page 검색), <code>ontology_get_asset_info</code>, <code>ontology_list_domains</code>, <code>ontology_create_page</code>(배운 지식을 초안 Page로 저장), <code>ontology_submit_feedback</code>. 호출은 호출한 사용자·서비스 주체 권한으로 실행되고, 서버에 읽기 전용 정책을 걸면 Page 저장·피드백 도구는 빠짐</span></label>
           <div class="ref">참고: <a href="https://docs.databricks.com/aws/en/agents/mcp-tools/genie-mcp">Genie One MCP server</a> · <a href="https://docs.databricks.com/aws/en/agents/mcp-tools/unity-ontology">Unity Ontology MCP tools</a></div>
         </div>
 
@@ -711,7 +711,7 @@
           <label class="chk"><input type="checkbox" data-k="s9a"><span>자주 묻는 질문으로 Genie One에 물어보고 <b>응답 인용</b>(어떤 스니펫·자산을 썼는지) 확인</span></label>
           <label class="chk"><input type="checkbox" data-k="s9b"><span>틀린 정의가 쓰였다면 스니펫을 고치는 대신 <b>원천 자산을 수정</b>하거나 <b>모델링된 지식으로 정의</b></span></label>
           <label class="chk"><input type="checkbox" data-k="s9c"><span>Pages 생성·수정·조회 이력은 감사 로그 <code>system.access.audit</code>의 <code>pages</code> 서비스로 추적</span></label>
-          <label class="chk"><input type="checkbox" data-k="s9d"><span><b>Ontology Manager</b>(Discover 페이지의 Ontology 탭)에서 도메인별 지식과 최근 30일 Genie One 사용 지표(도메인을 조회한 대화·인용한 대화)를 보고, Review queue의 Genie 제안(만들 도메인·도메인에 넣을 자산)을 검토. 조회는 많은데 인용이 적은 도메인은 Pages·스니펫을 점검하거나 메트릭 뷰 같은 모델링된 지식을 더함. 규정 준수 보안 프로필 워크스페이스는 관리자가 Discover Page를 켜야 함</span></label>
+          <label class="chk"><input type="checkbox" data-k="s9d"><span><b>Ontology Manager</b>(Discover 페이지의 Ontology 탭)에서 도메인별 지식과 최근 30일 Genie One 사용 지표(도메인을 조회한 대화·인용한 대화)를 보고, Review queue의 Genie 제안(만들 도메인·도메인에 넣을 자산)을 검토. 조회는 많은데 인용이 적은 도메인은 Pages·스니펫을 점검하거나 메트릭 뷰 같은 모델링된 지식을 더함. 규정 준수 보안 프로필 워크스페이스는 Discover 페이지가 켜져 있는지 확인</span></label>
           <div class="ref">참고: <a href="https://docs.databricks.com/aws/en/unity-ontology/ontology-manager">Ontology Manager</a></div>
         </div>
       </div>
@@ -903,21 +903,21 @@ asyncio.run(main())</pre></div>
 
     <section id="status">
       <span class="sec-no">07</span>
-      <h2>기능별 상태 (기준일 2026-12-16)</h2>
+      <h2>기능별 상태 (기준일 2026-12-21)</h2>
       <p>AWS 문서와 Azure Learn 릴리스 노트에서 상태와 날짜가 같습니다. 상태는 바뀔 수 있으니 도입 시점에 다시 확인하세요.</p>
       <div class="tbl-wrap">
         <table class="t status">
           <thead><tr><th>기능</th><th>상태</th><th>날짜</th><th>메모</th></tr></thead>
           <tbody>
-            <tr><td>Unity Ontology (구 Genie Ontology)</td><td><span class="pill ga">GA</span></td><td>2026-11-09</td><td>2026-12-15 Unity Ontology로 개명, 문서는 <code>unity-ontology/</code>로 이동. 2026-08-06부터 기본 ON. 스니펫 생성은 현재 과금 없음(변경 가능)</td></tr>
-            <tr><td>Unity Search (구 Genie Search)</td><td><span class="pill ga">GA</span></td><td>2026-11-09</td><td>2026-12-15 Unity Search로 개명. Google Drive·Jira·Confluence·Workday, SharePoint는 Beta. 현재 과금 없음(변경 가능). 2026-12-09부터 계정 관리자가 사용자·그룹으로 사용 범위 제한 가능</td></tr>
-            <tr><td>Pages</td><td><span class="pill ga">GA</span></td><td>2026-11-11</td><td><code>MANAGE PAGES</code> 권한, REST API</td></tr>
+            <tr><td>Unity Ontology (구 Genie Ontology)</td><td><span class="pill ga">GA</span></td><td>2026-11-09</td><td>2026-12-17 Unity Ontology로 개명, 문서는 <code>unity-ontology/</code>로 이동. 2026-08-06부터 기본 ON. 스니펫 생성은 현재 과금 없음(변경 가능)</td></tr>
+            <tr><td>Unity Search (구 Genie Search)</td><td><span class="pill ga">GA</span></td><td>2026-11-09</td><td>2026-12-17 Unity Search로 개명. Google Drive·Jira·Confluence·Workday, SharePoint는 Beta. 현재 과금 없음(변경 가능). 2026-12-09부터 계정 관리자가 사용자·그룹으로 사용 범위 제한 가능</td></tr>
+            <tr><td>Pages</td><td><span class="pill ga">GA</span></td><td>2026-11-11</td><td><code>MANAGE PAGES</code> 권한, REST API. 규정 준수 보안 프로필 워크스페이스도 표준 미선택 또는 HIPAA·PCI-DSS·C5·TISAX·HITRUST이면 기본 사용 가능, 그 밖의 표준은 사용 불가</td></tr>
             <tr><td>Discover · Domains</td><td><span class="pill ga">GA</span></td><td>2026-10-08</td><td>Domains REST API는 Beta 표기</td></tr>
             <tr><td>메트릭 뷰 파라미터</td><td><span class="pill ga">GA</span></td><td>2026-11-13</td><td>윈도 측정값 GA(2026-10-06)</td></tr>
             <tr><td>메트릭 뷰 간 관계</td><td><span class="pill beta">Beta</span></td><td>2026-10-30</td><td>여러 팩트에 걸친 측정값</td></tr>
             <tr><td>외부 지식 소스</td><td><span class="pill ga">GA</span></td><td>2026-12-03</td><td>Power BI만. Power BI 연결의 리니지 지원. 온톨로지·리니지는 Previews가 아니라 연결마다 켜고 끔. Beta는 2026-11-05</td></tr>
-            <tr><td>Ontology Manager</td><td>문서 공개</td><td>2026-12-15</td><td>상태 표기 없음. Discover 페이지의 Ontology 탭. 규정 준수 보안 프로필 워크스페이스는 기본 꺼짐</td></tr>
-            <tr><td>Unity Ontology MCP 도구</td><td>문서 공개</td><td>2026-12-15</td><td>상태 표기 없음. Genie One MCP 서버에 포함, 다른 플랫폼 에이전트가 검색·초안 Page 저장</td></tr>
+            <tr><td>Ontology Manager</td><td><span class="pill ga">GA</span></td><td>2026-12-16</td><td>Discover 페이지의 Ontology 탭. 도메인별 Unity Ontology 탐색, 도메인·Pages 작성, Genie Code 사용, Genie 대화 사용 현황 추적, 개선 제안 검토</td></tr>
+            <tr><td>Unity Ontology MCP 도구</td><td>문서 공개</td><td>2026-12-17</td><td>상태 표기 없음. Genie One MCP 서버에 포함, 다른 플랫폼 에이전트가 검색·초안 Page 저장</td></tr>
             <tr><td>Genie One MCP 서버</td><td><span class="pill ga">GA</span></td><td>—</td><td><code>system.ai.genie_one_mcp</code>. 기본 OAuth 앱으로 Claude·ChatGPT·Cursor 등 연결(2026-10-27)</td></tr>
             <tr><td>구 Genie MCP 엔드포인트</td><td><span class="pill eol">종료</span></td><td>2026-11-30</td><td><code>/api/2.0/mcp/genie</code>. 이후 요청은 실패하므로 GA 서버를 사용</td></tr>
             <tr><td>Microsoft 365 Copilot용 Genie 플러그인</td><td><span class="pill pp">Public Preview</span></td><td>2026-11-11</td><td>Azure Databricks</td></tr>
@@ -927,7 +927,7 @@ asyncio.run(main())</pre></div>
       <p class="muted" style="font-size:14px">참고: <a href="#refs">08 참고 문서</a>의 릴리스 노트(AWS · Azure)</p>
 
       <h3 id="upcoming">준비 중인 기능 (GA 발표 블로그 예고)</h3>
-      <p><a href="https://www.databricks.com/blog/announcing-ga-genie-ontology">GA 발표 블로그</a>(2026-11-11)가 예고한 기능입니다. 출시 일정은 공개되지 않았고, 2026-12-16 기준 아래 기능은 공식 문서와 릴리스 노트에 아직 없습니다. 같은 블로그가 예고한 Ontology Manager는 2026-12-15에 공식 문서가 나와 위 표로 옮겼습니다. 이름과 범위는 출시 때 달라질 수 있습니다.</p>
+      <p><a href="https://www.databricks.com/blog/announcing-ga-genie-ontology">GA 발표 블로그</a>(2026-11-11)가 예고한 기능입니다. 출시 일정은 공개되지 않았고, 2026-12-16 기준 아래 기능은 공식 문서와 릴리스 노트에 아직 없습니다. 같은 블로그가 예고한 Ontology Manager는 2026-12-16에 GA로 공개되어 위 표로 옮겼습니다. 이름과 범위는 출시 때 달라질 수 있습니다.</p>
       <div class="tbl-wrap">
         <table class="t">
           <thead><tr><th>기능</th><th>블로그의 표현</th><th>예고된 내용</th></tr></thead>
@@ -998,7 +998,7 @@ asyncio.run(main())</pre></div>
     </section>
 
     <footer>
-      <p>Databricks 공식 문서·릴리스 노트·공개 블로그를 바탕으로 정리한 한글 자료입니다(기준일 2026-12-16. 2026-11-20 초판, OntoRank·OntoBricks·준비 중인 기능은 2026-11-25에 추가, 기능 상태는 2026-12-14에 갱신, Unity Ontology 개명·Ontology Manager·MCP 도구는 2026-12-16에 반영). OntoBricks 내용은 Databricks Labs 공개 리포를 따랐습니다. 제품 이름과 상태는 원문을 따릅니다. 실습 결과는 작성 시점에 한 워크스페이스에서 실행한 것이라 환경에 따라 다를 수 있습니다.</p>
+      <p>Databricks 공식 문서·릴리스 노트·공개 블로그를 바탕으로 정리한 한글 자료입니다(기준일 2026-12-21. 2026-11-20 초판, OntoRank·OntoBricks·준비 중인 기능은 2026-11-25에 추가, 기능 상태는 2026-12-14에 갱신, Unity Ontology 개명·Ontology Manager·MCP 도구는 2026-12-16에 반영). OntoBricks 내용은 Databricks Labs 공개 리포를 따랐습니다. 제품 이름과 상태는 원문을 따릅니다. 실습 결과는 작성 시점에 한 워크스페이스에서 실행한 것이라 환경에 따라 다를 수 있습니다.</p>
       <p>Databricks, Genie, Unity Catalog는 Databricks, Inc.의 상표입니다.</p>
     </footer>
   </main>
