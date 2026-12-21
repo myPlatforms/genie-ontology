@@ -498,7 +498,7 @@
           <li>Genie One에서 연 Ontology Manager에서는 Genie Code를 쓸 수 없습니다.</li>
           <li>새 도메인은 게시하기 전까지 초안이라 도메인 관리자와 관리자만 봅니다.</li>
           <li>Refresh는 화면의 정보만 다시 읽고 수집을 새로 시작하지 않습니다.</li>
-          <li>규정 준수 보안 프로필을 쓰는 워크스페이스에서도 Pages는 기본으로 사용할 수 있습니다. 단 선택한 표준이 없거나 HIPAA·PCI-DSS·C5·TISAX·HITRUST인 경우에만 가능하고, 다른 표준을 선택한 워크스페이스는 Pages를 사용할 수 없습니다.</li>
+          <li>규정 준수 보안 프로필을 쓰는 워크스페이스에서도 Pages는 기본으로 사용할 수 있습니다. 단 선택한 표준이 없거나 HIPAA·PCI-DSS·C5·TISAX·HITRUST인 경우에만 가능하고, 다른 표준을 선택한 워크스페이스는 Pages를 사용할 수 없습니다. Ontology 탭이 있는 Discover 페이지는 아직 기본으로 꺼져 있어 워크스페이스 관리자가 켜야 합니다(2026년 12월부터 기본 사용 가능 예정, <a href="https://docs.databricks.com/aws/en/release-notes/whats-coming">What's coming</a>).</li>
         </ul>
       </div>
       <p class="muted" style="font-size:14px">출처: 공식 문서 <a href="https://docs.databricks.com/aws/en/unity-ontology/ontology-manager">Ontology Manager</a>(2026-12-16 확인). 운영 중에 무엇을 볼지는 <a href="#build">05 구현 체크리스트</a>의 "운영하며 다듬기"에 있습니다.</p>
@@ -916,7 +916,7 @@ asyncio.run(main())</pre></div>
             <tr><td>메트릭 뷰 파라미터</td><td><span class="pill ga">GA</span></td><td>2026-11-13</td><td>윈도 측정값 GA(2026-10-06)</td></tr>
             <tr><td>메트릭 뷰 간 관계</td><td><span class="pill beta">Beta</span></td><td>2026-10-30</td><td>여러 팩트에 걸친 측정값</td></tr>
             <tr><td>외부 지식 소스</td><td><span class="pill ga">GA</span></td><td>2026-12-03</td><td>Power BI만. Power BI 연결의 리니지 지원. 온톨로지·리니지는 Previews가 아니라 연결마다 켜고 끔. Beta는 2026-11-05</td></tr>
-            <tr><td>Ontology Manager</td><td><span class="pill ga">GA</span></td><td>2026-12-16</td><td>Discover 페이지의 Ontology 탭. 도메인별 Unity Ontology 탐색, 도메인·Pages 작성, Genie Code 사용, Genie 대화 사용 현황 추적, 개선 제안 검토</td></tr>
+            <tr><td>Ontology Manager</td><td><span class="pill ga">GA</span></td><td>2026-12-16</td><td>Discover 페이지의 Ontology 탭. 도메인별 Unity Ontology 탐색, 도메인·Pages 작성, Genie Code 사용, Genie 대화 사용 현황 추적, 개선 제안 검토. 규정 준수 보안 프로필 워크스페이스는 Discover 페이지가 아직 기본 꺼짐(2026년 12월부터 기본 사용 가능 예정)</td></tr>
             <tr><td>Unity Ontology MCP 도구</td><td>문서 공개</td><td>2026-12-17</td><td>상태 표기 없음. Genie One MCP 서버에 포함, 다른 플랫폼 에이전트가 검색·초안 Page 저장</td></tr>
             <tr><td>Genie One MCP 서버</td><td><span class="pill ga">GA</span></td><td>—</td><td><code>system.ai.genie_one_mcp</code>. 기본 OAuth 앱으로 Claude·ChatGPT·Cursor 등 연결(2026-10-27)</td></tr>
             <tr><td>구 Genie MCP 엔드포인트</td><td><span class="pill eol">종료</span></td><td>2026-11-30</td><td><code>/api/2.0/mcp/genie</code>. 이후 요청은 실패하므로 GA 서버를 사용</td></tr>
