@@ -211,7 +211,7 @@
       <li class="sub"><a href="#upcoming">준비 중인 기능</a></li>
       <li><a href="#refs">08 참고 문서·용어</a></li>
     </ol>
-    <div class="toc-foot">기준일 2026-12-21<br>공식 문서 기준 한글 정리</div>
+    <div class="toc-foot">기준일 2026-12-28<br>공식 문서 기준 한글 정리</div>
   </nav>
 
   <main>
@@ -221,7 +221,7 @@
       <h1>Databricks <span class="accent">Unity Ontology</span></h1>
       <p class="lead">AI 에이전트가 테이블 이름이 아니라 <b>회사의 비즈니스 언어</b>로 답하게 만드는 컨텍스트 레이어. 무엇이고 어떻게 동작하는지, 그리고 무엇부터 준비하면 되는지 정리했습니다.</p>
       <div class="meta">
-        <span>기준일 2026-12-21 (2026-11-20 초판)</span>
+        <span>기준일 2026-12-28 (2026-11-20 초판)</span>
         <span>2026-12-17 이름 변경: Genie Ontology → Unity Ontology, Genie Search → Unity Search</span>
         <span>AWS · Azure 공식 문서와 릴리스 노트 기준</span>
         <span>대상: 데이터 스튜어드 · 분석/AI 플랫폼 담당자</span>
@@ -658,6 +658,7 @@
           <label class="chk"><input type="checkbox" data-k="s2a"><span>사업 단위·지역·기능으로 <b>도메인</b>을 나누고, governed tag로 자산을 묶기 (카탈로그·스키마에 태그하면 하위 자산에 상속)</span></label>
           <label class="chk"><input type="checkbox" data-k="s2b"><span>필요하면 서브도메인(최대 5단계)으로 세분화, <code>MANAGE DOMAIN</code>을 도메인 담당자에게 위임</span></label>
           <label class="chk"><input type="checkbox" data-k="s2c"><span>코드로 관리하려면 Terraform <code>databricks_domain</code> 리소스 사용</span></label>
+          <label class="chk"><input type="checkbox" data-k="s2d"><span>워크스페이스 관리자의 도메인·서브도메인 생성을 막아야 하면 계정 관리자가 <code>RestrictWorkspaceAdmins</code> 설정의 <code>disable_domain_creation</code> 필드를 사용. 이후 워크스페이스 관리자는 명시적인 <code>MANAGE DISCOVER</code> 권한이 있어야 도메인을 만들 수 있고, 서브도메인은 <code>MANAGE DISCOVER</code> 또는 상위 도메인의 <code>MANAGE DOMAIN</code> 권한이 필요</span></label>
           <div class="ref">참고: <a href="https://docs.databricks.com/aws/en/uc-semantics/domains">Domains and subdomains</a></div>
         </div>
 
@@ -691,7 +692,7 @@
 
         <div class="step">
           <h4>외부 지식으로 확장<span class="who">계정 관리자</span></h4>
-          <label class="chk"><input type="checkbox" data-k="s7a"><span><b>Unity Search</b>: 계정 콘솔에서 Genie → Connect source를 눌러 Google Drive·Jira Cloud·Confluence Cloud 연결. 계정의 모든 소스는 같은 데이터 보관 Geo를 써야 함. 기본은 모든 계정 사용자가 쓸 수 있고, 계정 관리자가 Access control에서 특정 사용자·그룹으로 제한할 수 있음(2026-12-09)</span></label>
+          <label class="chk"><input type="checkbox" data-k="s7a"><span><b>Unity Search</b>: 계정 콘솔에서 Genie → Connect source를 눌러 Google Drive·Jira Cloud·Confluence Cloud·SharePoint Online 연결. 계정의 모든 소스는 같은 데이터 보관 Geo를 써야 함. 기본은 모든 계정 사용자가 쓸 수 있고, 계정 관리자가 Access control에서 특정 사용자·그룹으로 제한할 수 있음(2026-12-09)</span></label>
           <label class="chk"><input type="checkbox" data-k="s7b"><span><b>외부 지식 소스</b>: Power BI 측정값·관계를 가져옴. 온톨로지와 리니지는 연결마다 켜고 끔. 이 스니펫은 <b>계정 전체 사용자에게 보이므로</b> 대상 모델을 먼저 검토</span></label>
           <label class="chk"><input type="checkbox" data-k="s7c"><span><b>Workday</b>를 사람 정보 소스로 연결해 Genie One 조직도 사용</span></label>
           <div class="ref">참고: <a href="https://docs.databricks.com/aws/en/unity-ontology/search-index">Set up Unity Search</a> · <a href="https://docs.databricks.com/aws/en/unity-ontology/external-knowledge-sources/">External knowledge sources</a> · <a href="https://docs.databricks.com/aws/en/unity-ontology/connect-people-source">Workday</a></div>
@@ -903,14 +904,14 @@ asyncio.run(main())</pre></div>
 
     <section id="status">
       <span class="sec-no">07</span>
-      <h2>기능별 상태 (기준일 2026-12-21)</h2>
+      <h2>기능별 상태 (기준일 2026-12-28)</h2>
       <p>AWS 문서와 Azure Learn 릴리스 노트에서 상태와 날짜가 같습니다. 상태는 바뀔 수 있으니 도입 시점에 다시 확인하세요.</p>
       <div class="tbl-wrap">
         <table class="t status">
           <thead><tr><th>기능</th><th>상태</th><th>날짜</th><th>메모</th></tr></thead>
           <tbody>
             <tr><td>Unity Ontology (구 Genie Ontology)</td><td><span class="pill ga">GA</span></td><td>2026-11-09</td><td>2026-12-17 Unity Ontology로 개명, 문서는 <code>unity-ontology/</code>로 이동. 2026-08-06부터 기본 ON. 스니펫 생성은 현재 과금 없음(변경 가능)</td></tr>
-            <tr><td>Unity Search (구 Genie Search)</td><td><span class="pill ga">GA</span></td><td>2026-11-09</td><td>2026-12-17 Unity Search로 개명. Google Drive·Jira·Confluence·Workday, SharePoint는 Beta. 현재 과금 없음(변경 가능). 2026-12-09부터 계정 관리자가 사용자·그룹으로 사용 범위 제한 가능</td></tr>
+            <tr><td>Unity Search (구 Genie Search)</td><td><span class="pill ga">GA</span></td><td>2026-11-09</td><td>2026-12-17 Unity Search로 개명. Google Drive·Jira·Confluence·SharePoint·Workday. 현재 과금 없음(변경 가능). 2026-12-09부터 계정 관리자가 사용자·그룹으로 사용 범위 제한 가능</td></tr>
             <tr><td>Pages</td><td><span class="pill ga">GA</span></td><td>2026-11-11</td><td><code>MANAGE PAGES</code> 권한, REST API. 규정 준수 보안 프로필 워크스페이스도 표준 미선택 또는 HIPAA·PCI-DSS·C5·TISAX·HITRUST이면 기본 사용 가능, 그 밖의 표준은 사용 불가</td></tr>
             <tr><td>Discover · Domains</td><td><span class="pill ga">GA</span></td><td>2026-10-08</td><td>Domains REST API는 Beta 표기</td></tr>
             <tr><td>메트릭 뷰 파라미터</td><td><span class="pill ga">GA</span></td><td>2026-11-13</td><td>윈도 측정값 GA(2026-10-06)</td></tr>
@@ -933,7 +934,7 @@ asyncio.run(main())</pre></div>
           <thead><tr><th>기능</th><th>블로그의 표현</th><th>예고된 내용</th></tr></thead>
           <tbody>
             <tr><td>외부 지식 소스 확대</td><td>"coming soon"</td><td>Power BI에 이어 Tableau와 Sigma의 시맨틱 모델에서도 스니펫 생성. 블로그가 그다음 순서로 예고한 리니지("will follow")는 Power BI 연결에서 먼저 지원됨(2026-12-03)</td></tr>
-            <tr><td>Unity Search 커넥터</td><td>"many more connectors coming soon"</td><td>지금의 Google Drive·Jira·Confluence·Workday·SharePoint(Beta) 외에 연결할 수 있는 소스 추가</td></tr>
+            <tr><td>Unity Search 커넥터</td><td>"many more connectors coming soon"</td><td>지금의 Google Drive·Jira·Confluence·Workday·SharePoint 외에 연결할 수 있는 소스 추가</td></tr>
           </tbody>
         </table>
       </div>
@@ -998,7 +999,7 @@ asyncio.run(main())</pre></div>
     </section>
 
     <footer>
-      <p>Databricks 공식 문서·릴리스 노트·공개 블로그를 바탕으로 정리한 한글 자료입니다(기준일 2026-12-21. 2026-11-20 초판, OntoRank·OntoBricks·준비 중인 기능은 2026-11-25에 추가, 기능 상태는 2026-12-14에 갱신, Unity Ontology 개명·Ontology Manager·MCP 도구는 2026-12-16에 반영). OntoBricks 내용은 Databricks Labs 공개 리포를 따랐습니다. 제품 이름과 상태는 원문을 따릅니다. 실습 결과는 작성 시점에 한 워크스페이스에서 실행한 것이라 환경에 따라 다를 수 있습니다.</p>
+      <p>Databricks 공식 문서·릴리스 노트·공개 블로그를 바탕으로 정리한 한글 자료입니다(기준일 2026-12-28. 2026-11-20 초판, OntoRank·OntoBricks·준비 중인 기능은 2026-11-25에 추가, 기능 상태는 2026-12-14에 갱신, Unity Ontology 개명·Ontology Manager·MCP 도구는 2026-12-16에 반영). OntoBricks 내용은 Databricks Labs 공개 리포를 따랐습니다. 제품 이름과 상태는 원문을 따릅니다. 실습 결과는 작성 시점에 한 워크스페이스에서 실행한 것이라 환경에 따라 다를 수 있습니다.</p>
       <p>Databricks, Genie, Unity Catalog는 Databricks, Inc.의 상표입니다.</p>
     </footer>
   </main>
